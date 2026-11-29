@@ -152,20 +152,40 @@ def run_alignment(photo_path, template_data, template_dir, output_dir):
     images_dir = output_dir / "images"
     images_dir.mkdir(exist_ok=True)
     crops, seam = split_pages(photo)
-    refs = [p for p in template_data["pages"] if p.get("reference_page") == p["pdf_page"] and p["type"] in ("left", "right")]
+    legacy = template_data["template_id"] == "log"
+    refs = [p for p in template_data["pages"] if p.get("reference_page") == p["pdf_page"]
+            and p["type"] in (("left", "right") if legacy else ("table",))]
+    input_layout = "spread_candidate"
+    sides = ("left", "right")
+    if not legacy and photo.shape[1] / photo.shape[0] < 1.1:
+        crops, seam = [(photo, (0, 0, photo.shape[1], photo.shape[0]))], None
+        input_layout, sides = "single_candidate", ("single",)
     results = []
-    for side, (crop, box) in zip(("left", "right"), crops):
+    for side, (crop, box) in zip(sides, crops):
         candidates = []
         failures = []
         for page in refs:
             ref = cv2.imread(str(Path(template_dir) / page["image"]))
             result, error = align_one(crop, box, ref, photo.shape)
+            if result and not legacy:
+                target = _vertical_lines(ref)
+                actual = _vertical_lines(result["aligned"])
+                missing = [int(x) for x in target if not len(actual) or min(abs(actual-x)) > 18]
+                if result["score"] < .60 or (len(target) >= 5 and missing):
+                    error = f"表格结构不一致（重合度 {result['score']:.3f}，未对齐竖线 x={missing}）"
+                    result = None
             if result:
                 candidates.append((result["score"], page, result, ref))
             else:
                 failures.append(f"PDF 第 {page['pdf_page']} 页：{error}")
         # 左右页依版式匹配；仅在其对应模板达到校验门槛时报告成功。
-        candidates = [c for c in candidates if c[1]["type"] == side]
+        if legacy:
+            candidates = [c for c in candidates if c[1]["type"] == side]
+        else:
+            candidates.sort(key=lambda c: c[0], reverse=True)
+            if len(candidates) > 1 and candidates[0][0] - candidates[1][0] < .07:
+                failures.append("多个参考页得分接近，无法确定填写版式")
+                candidates = []
         record = {"side": side, "crop_box_original": list(box), "status": "failed"}
         if candidates:
             _, page, result, ref = max(candidates, key=lambda c: c[0])
@@ -183,8 +203,11 @@ def run_alignment(photo_path, template_data, template_dir, output_dir):
                            "local_correction": result["local_correction"],
                            "overlay_image": f"images/overlay_{n:02d}.png"})
         else:
-            record["reason"] = "; ".join(failures)
+            record["reason"] = "; ".join(failures) or "没有合适的表格参考页"
         results.append(record)
-    return {"source_image": str(Path(photo_path).resolve()), "source_size": [photo.shape[1], photo.shape[0]],
+    layout = ("single" if seam is None else "spread") if all(p["status"] == "success" for p in results) else "uncertain"
+    return {"template_id": template_data["template_id"], "input_layout": layout,
+            "input_layout_candidate": input_layout,
+            "source_image": str(Path(photo_path).resolve()), "source_size": [photo.shape[1], photo.shape[0]],
             "seam_x_original": seam, "coordinate_system": "original_photo_to_rendered_template_pixels_200dpi",
             "pages": results}

@@ -1,0 +1,2746 @@
+{
+  "template_id": "log",
+  "source_image": "F:\\Apps\\Works\\vscode_works\\handwritten_ocr2\\input\\12-LZD-10\\DSC03706.JPG",
+  "coordinate_system": "rendered_pixels_200dpi",
+  "model": "PP-OCRv6_medium_det+PP-OCRv6_medium_rec",
+  "pages": [
+    {
+      "side": "left",
+      "alignment_status": "success",
+      "fields": [
+        {
+          "field_id": "left.date_shift",
+          "name": "日期班次",
+          "type": "text",
+          "bbox": [
+            99,
+            478,
+            154,
+            1991
+          ],
+          "items": [],
+          "status": "empty_or_not_detected"
+        },
+        {
+          "field_id": "left.operation",
+          "name": "作业名称及纯钻时间",
+          "type": "text",
+          "bbox": [
+            156,
+            478,
+            379,
+            1991
+          ],
+          "items": [
+            {
+              "text_raw": "人工挖探",
+              "confidence": 0.9742698669433594,
+              "bbox_template": [
+                180,
+                493,
+                381,
+                547
+              ],
+              "field_id": "left.operation",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "0:50",
+              "confidence": 0.997535228729248,
+              "bbox_template": [
+                228,
+                539,
+                326,
+                572
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "机械安装",
+              "confidence": 0.9935296177864075,
+              "bbox_template": [
+                170,
+                552,
+                385,
+                629
+              ],
+              "field_id": "left.operation",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "1:00",
+              "confidence": 0.9140042066574097,
+              "bbox_template": [
+                224,
+                606,
+                360,
+                646
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "合金干钻",
+              "confidence": 0.9320474863052368,
+              "bbox_template": [
+                172,
+                629,
+                384,
+                692
+              ],
+              "field_id": "left.operation",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "0:10",
+              "confidence": 0.9630076885223389,
+              "bbox_template": [
+                227,
+                680,
+                360,
+                716
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "取元样2-1",
+              "confidence": 0.9071080684661865,
+              "bbox_template": [
+                180,
+                705,
+                384,
+                758
+              ],
+              "field_id": "left.operation",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "10:16",
+              "confidence": 0.8092471361160278,
+              "bbox_template": [
+                198,
+                747,
+                376,
+                786
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "取虎样2-2",
+              "confidence": 0.8502686023712158,
+              "bbox_template": [
+                187,
+                776,
+                385,
+                822
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "10yo",
+              "confidence": 0.499137818813324,
+              "bbox_template": [
+                208,
+                814,
+                339,
+                854
+              ],
+              "field_id": "left.operation",
+              "review_status": "low_confidence_review"
+            },
+            {
+              "text_raw": "标贯！",
+              "confidence": 0.7592227458953857,
+              "bbox_template": [
+                198,
+                840,
+                347,
+                899
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "0:40",
+              "confidence": 0.7370756268501282,
+              "bbox_template": [
+                242,
+                890,
+                328,
+                922
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "合金于钻",
+              "confidence": 0.9648771286010742,
+              "bbox_template": [
+                165,
+                898,
+                383,
+                970
+              ],
+              "field_id": "left.operation",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "0:15",
+              "confidence": 0.9026508927345276,
+              "bbox_template": [
+                229,
+                951,
+                344,
+                991
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "取反样3-1",
+              "confidence": 0.8822690844535828,
+              "bbox_template": [
+                176,
+                981,
+                369,
+                1033
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "0:10",
+              "confidence": 0.9941227436065674,
+              "bbox_template": [
+                230,
+                1023,
+                340,
+                1060
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "取民样3-2",
+              "confidence": 0.8606426119804382,
+              "bbox_template": [
+                177,
+                1053,
+                372,
+                1102
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "10:10",
+              "confidence": 0.8689223527908325,
+              "bbox_template": [
+                198,
+                1091,
+                324,
+                1137
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "林贯2",
+              "confidence": 0.9304885864257812,
+              "bbox_template": [
+                179,
+                1125,
+                333,
+                1172
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "0:10",
+              "confidence": 0.914742112159729,
+              "bbox_template": [
+                219,
+                1162,
+                339,
+                1203
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "合金干钻",
+              "confidence": 0.9476606845855713,
+              "bbox_template": [
+                162,
+                1186,
+                356,
+                1243
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "0:05",
+              "confidence": 0.9996669292449951,
+              "bbox_template": [
+                226,
+                1230,
+                325,
+                1267
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "辅助5：40",
+              "confidence": 0.9486933350563049,
+              "bbox_template": [
+                157,
+                1258,
+                378,
+                1309
+              ],
+              "field_id": "left.operation",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "合金干钻",
+              "confidence": 0.9059534668922424,
+              "bbox_template": [
+                169,
+                1311,
+                372,
+                1363
+              ],
+              "field_id": "left.operation",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "0:05",
+              "confidence": 0.9524948596954346,
+              "bbox_template": [
+                229,
+                1356,
+                331,
+                1397
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "取原样4-1",
+              "confidence": 0.8893590569496155,
+              "bbox_template": [
+                176,
+                1390,
+                370,
+                1441
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "0:10",
+              "confidence": 0.9721226096153259,
+              "bbox_template": [
+                226,
+                1434,
+                319,
+                1471
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "取原样4-2",
+              "confidence": 0.9021889567375183,
+              "bbox_template": [
+                172,
+                1465,
+                369,
+                1511
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "0:10",
+              "confidence": 0.9833589792251587,
+              "bbox_template": [
+                221,
+                1503,
+                318,
+                1536
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "林贯3",
+              "confidence": 0.7481985092163086,
+              "bbox_template": [
+                190,
+                1528,
+                325,
+                1576
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "040",
+              "confidence": 0.9982731938362122,
+              "bbox_template": [
+                229,
+                1571,
+                316,
+                1608
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "合金干钻",
+              "confidence": 0.9513823986053467,
+              "bbox_template": [
+                175,
+                1598,
+                365,
+                1649
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "0215",
+              "confidence": 0.9342989921569824,
+              "bbox_template": [
+                228,
+                1642,
+                322,
+                1682
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "功操",
+              "confidence": 0.5422583818435669,
+              "bbox_template": [
+                198,
+                1672,
+                343,
+                1722
+              ],
+              "field_id": "left.operation",
+              "review_status": "low_confidence_review"
+            },
+            {
+              "text_raw": "0:15",
+              "confidence": 0.971781849861145,
+              "bbox_template": [
+                229,
+                1707,
+                312,
+                1751
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "合金泥浆",
+              "confidence": 0.9994069933891296,
+              "bbox_template": [
+                179,
+                1743,
+                372,
+                1803
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "0:20",
+              "confidence": 0.99970543384552,
+              "bbox_template": [
+                236,
+                1792,
+                335,
+                1832
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "合金泥浆",
+              "confidence": 0.9803470373153687,
+              "bbox_template": [
+                184,
+                1821,
+                378,
+                1882
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "0:45",
+              "confidence": 0.9929776787757874,
+              "bbox_template": [
+                239,
+                1871,
+                334,
+                1916
+              ],
+              "field_id": "left.operation",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "车南助5=10",
+              "confidence": 0.7548218369483948,
+              "bbox_template": [
+                159,
+                1903,
+                376,
+                1977
+              ],
+              "field_id": "left.operation",
+              "review_status": "long_text_review"
+            }
+          ],
+          "status": "recognized"
+        },
+        {
+          "field_id": "left.depth_from",
+          "name": "钻进深度由",
+          "type": "number",
+          "bbox": [
+            382,
+            478,
+            454,
+            1991
+          ],
+          "items": [
+            {
+              "text_raw": "0.00",
+              "confidence": 0.9994394183158875,
+              "bbox_template": [
+                381,
+                495,
+                463,
+                556
+              ],
+              "field_id": "left.depth_from",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "2.00",
+              "confidence": 0.9937984943389893,
+              "bbox_template": [
+                373,
+                617,
+                462,
+                691
+              ],
+              "field_id": "left.depth_from",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "3.00",
+              "confidence": 0.9987746477127075,
+              "bbox_template": [
+                378,
+                697,
+                463,
+                764
+              ],
+              "field_id": "left.depth_from",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "3.20",
+              "confidence": 0.995551347732544,
+              "bbox_template": [
+                373,
+                761,
+                463,
+                827
+              ],
+              "field_id": "left.depth_from",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "3.40",
+              "confidence": 0.8841215372085571,
+              "bbox_template": [
+                374,
+                825,
+                462,
+                897
+              ],
+              "field_id": "left.depth_from",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "3.85",
+              "confidence": 0.9998291730880737,
+              "bbox_template": [
+                377,
+                895,
+                460,
+                962
+              ],
+              "field_id": "left.depth_from",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "5.00",
+              "confidence": 0.9944894909858704,
+              "bbox_template": [
+                374,
+                962,
+                462,
+                1034
+              ],
+              "field_id": "left.depth_from",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "5.20",
+              "confidence": 0.9807479977607727,
+              "bbox_template": [
+                375,
+                1034,
+                458,
+                1100
+              ],
+              "field_id": "left.depth_from",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "5.40",
+              "confidence": 0.9906355738639832,
+              "bbox_template": [
+                373,
+                1103,
+                456,
+                1174
+              ],
+              "field_id": "left.depth_from",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "5.85",
+              "confidence": 0.9998209476470947,
+              "bbox_template": [
+                375,
+                1176,
+                456,
+                1247
+              ],
+              "field_id": "left.depth_from",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "6.20",
+              "confidence": 0.9989367723464966,
+              "bbox_template": [
+                375,
+                1311,
+                461,
+                1376
+              ],
+              "field_id": "left.depth_from",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "7.00",
+              "confidence": 0.9990860819816589,
+              "bbox_template": [
+                374,
+                1385,
+                451,
+                1450
+              ],
+              "field_id": "left.depth_from",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "7.20",
+              "confidence": 0.9927725791931152,
+              "bbox_template": [
+                373,
+                1455,
+                451,
+                1520
+              ],
+              "field_id": "left.depth_from",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "7.40",
+              "confidence": 0.9595076441764832,
+              "bbox_template": [
+                373,
+                1517,
+                449,
+                1582
+              ],
+              "field_id": "left.depth_from",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "7.85",
+              "confidence": 0.9993592500686646,
+              "bbox_template": [
+                373,
+                1587,
+                454,
+                1656
+              ],
+              "field_id": "left.depth_from",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "9.00",
+              "confidence": 0.9991153478622437,
+              "bbox_template": [
+                373,
+                1656,
+                458,
+                1730
+              ],
+              "field_id": "left.depth_from",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "9.35",
+              "confidence": 0.9941931366920471,
+              "bbox_template": [
+                374,
+                1740,
+                451,
+                1813
+              ],
+              "field_id": "left.depth_from",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "10.00",
+              "confidence": 0.9986432194709778,
+              "bbox_template": [
+                381,
+                1824,
+                459,
+                1883
+              ],
+              "field_id": "left.depth_from",
+              "review_status": "long_text_review"
+            }
+          ],
+          "status": "recognized"
+        },
+        {
+          "field_id": "left.depth_to",
+          "name": "钻进深度至",
+          "type": "number",
+          "bbox": [
+            457,
+            478,
+            529,
+            1991
+          ],
+          "items": [
+            {
+              "text_raw": "2.00",
+              "confidence": 0.9997130632400513,
+              "bbox_template": [
+                448,
+                494,
+                538,
+                554
+              ],
+              "field_id": "left.depth_to",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "3.00",
+              "confidence": 0.9982489943504333,
+              "bbox_template": [
+                448,
+                617,
+                538,
+                691
+              ],
+              "field_id": "left.depth_to",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "3.20",
+              "confidence": 0.9986414909362793,
+              "bbox_template": [
+                448,
+                697,
+                538,
+                763
+              ],
+              "field_id": "left.depth_to",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "3.40",
+              "confidence": 0.9982406497001648,
+              "bbox_template": [
+                448,
+                759,
+                538,
+                826
+              ],
+              "field_id": "left.depth_to",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "3.85",
+              "confidence": 0.9962930679321289,
+              "bbox_template": [
+                448,
+                824,
+                537,
+                896
+              ],
+              "field_id": "left.depth_to",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "5.00",
+              "confidence": 0.9907523393630981,
+              "bbox_template": [
+                450,
+                897,
+                538,
+                964
+              ],
+              "field_id": "left.depth_to",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "5.20",
+              "confidence": 0.9998027086257935,
+              "bbox_template": [
+                452,
+                969,
+                536,
+                1034
+              ],
+              "field_id": "left.depth_to",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "5.40",
+              "confidence": 0.999506950378418,
+              "bbox_template": [
+                448,
+                1034,
+                538,
+                1099
+              ],
+              "field_id": "left.depth_to",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "5.85",
+              "confidence": 0.9861635565757751,
+              "bbox_template": [
+                449,
+                1102,
+                537,
+                1170
+              ],
+              "field_id": "left.depth_to",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "6.20",
+              "confidence": 0.9991822838783264,
+              "bbox_template": [
+                455,
+                1183,
+                536,
+                1246
+              ],
+              "field_id": "left.depth_to",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "7.00",
+              "confidence": 0.9981924295425415,
+              "bbox_template": [
+                448,
+                1314,
+                522,
+                1377
+              ],
+              "field_id": "left.depth_to",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "7.20",
+              "confidence": 0.9635487198829651,
+              "bbox_template": [
+                448,
+                1384,
+                525,
+                1452
+              ],
+              "field_id": "left.depth_to",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "240",
+              "confidence": 0.9253461956977844,
+              "bbox_template": [
+                448,
+                1455,
+                527,
+                1519
+              ],
+              "field_id": "left.depth_to",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "285",
+              "confidence": 0.9996967315673828,
+              "bbox_template": [
+                448,
+                1517,
+                521,
+                1584
+              ],
+              "field_id": "left.depth_to",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "9.00",
+              "confidence": 0.9339929819107056,
+              "bbox_template": [
+                448,
+                1587,
+                523,
+                1659
+              ],
+              "field_id": "left.depth_to",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "9.35",
+              "confidence": 0.8404122591018677,
+              "bbox_template": [
+                452,
+                1660,
+                526,
+                1734
+              ],
+              "field_id": "left.depth_to",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "10.00",
+              "confidence": 0.9708282351493835,
+              "bbox_template": [
+                453,
+                1750,
+                534,
+                1814
+              ],
+              "field_id": "left.depth_to",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "11.40",
+              "confidence": 0.9313540458679199,
+              "bbox_template": [
+                448,
+                1826,
+                538,
+                1889
+              ],
+              "field_id": "left.depth_to",
+              "review_status": "long_text_review"
+            }
+          ],
+          "status": "recognized"
+        },
+        {
+          "field_id": "left.depth_total",
+          "name": "钻进深度共",
+          "type": "number",
+          "bbox": [
+            532,
+            478,
+            605,
+            1991
+          ],
+          "items": [
+            {
+              "text_raw": "2.00",
+              "confidence": 0.9965857267379761,
+              "bbox_template": [
+                523,
+                491,
+                614,
+                558
+              ],
+              "field_id": "left.depth_total",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "1.00",
+              "confidence": 0.9966396689414978,
+              "bbox_template": [
+                523,
+                608,
+                614,
+                692
+              ],
+              "field_id": "left.depth_total",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "0.20",
+              "confidence": 0.9958118200302124,
+              "bbox_template": [
+                523,
+                690,
+                614,
+                761
+              ],
+              "field_id": "left.depth_total",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "0.20",
+              "confidence": 0.9565080404281616,
+              "bbox_template": [
+                523,
+                756,
+                614,
+                825
+              ],
+              "field_id": "left.depth_total",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "0.45",
+              "confidence": 0.9081065058708191,
+              "bbox_template": [
+                523,
+                818,
+                614,
+                891
+              ],
+              "field_id": "left.depth_total",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "1.15",
+              "confidence": 0.9994093179702759,
+              "bbox_template": [
+                523,
+                896,
+                613,
+                965
+              ],
+              "field_id": "left.depth_total",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "10.20",
+              "confidence": 0.9136949777603149,
+              "bbox_template": [
+                523,
+                966,
+                614,
+                1032
+              ],
+              "field_id": "left.depth_total",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "0.20",
+              "confidence": 0.9738752841949463,
+              "bbox_template": [
+                523,
+                1027,
+                614,
+                1094
+              ],
+              "field_id": "left.depth_total",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "0.45",
+              "confidence": 0.9975325465202332,
+              "bbox_template": [
+                523,
+                1095,
+                614,
+                1169
+              ],
+              "field_id": "left.depth_total",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "0.35",
+              "confidence": 0.9992780685424805,
+              "bbox_template": [
+                523,
+                1174,
+                614,
+                1243
+              ],
+              "field_id": "left.depth_total",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "0.80",
+              "confidence": 0.9997118711471558,
+              "bbox_template": [
+                525,
+                1312,
+                608,
+                1375
+              ],
+              "field_id": "left.depth_total",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "0.20",
+              "confidence": 0.9741945266723633,
+              "bbox_template": [
+                523,
+                1377,
+                612,
+                1450
+              ],
+              "field_id": "left.depth_total",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "0.20",
+              "confidence": 0.9994087219238281,
+              "bbox_template": [
+                523,
+                1450,
+                610,
+                1516
+              ],
+              "field_id": "left.depth_total",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "0.45",
+              "confidence": 0.9986133575439453,
+              "bbox_template": [
+                525,
+                1509,
+                608,
+                1577
+              ],
+              "field_id": "left.depth_total",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "1.15",
+              "confidence": 0.992805540561676,
+              "bbox_template": [
+                527,
+                1589,
+                605,
+                1661
+              ],
+              "field_id": "left.depth_total",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "0.25",
+              "confidence": 0.93083256483078,
+              "bbox_template": [
+                525,
+                1663,
+                611,
+                1734
+              ],
+              "field_id": "left.depth_total",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "0.65",
+              "confidence": 0.9998177289962769,
+              "bbox_template": [
+                529,
+                1747,
+                607,
+                1815
+              ],
+              "field_id": "left.depth_total",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "1.40",
+              "confidence": 0.9948320388793945,
+              "bbox_template": [
+                523,
+                1820,
+                614,
+                1888
+              ],
+              "field_id": "left.depth_total",
+              "review_status": "long_text_review"
+            }
+          ],
+          "status": "recognized"
+        },
+        {
+          "field_id": "left.bit_diameter",
+          "name": "钻头直径",
+          "type": "number",
+          "bbox": [
+            609,
+            478,
+            680,
+            1991
+          ],
+          "items": [
+            {
+              "text_raw": "0130",
+              "confidence": 0.9414475560188293,
+              "bbox_template": [
+                600,
+                611,
+                689,
+                688
+              ],
+              "field_id": "left.bit_diameter",
+              "review_status": "cross_column_review"
+            },
+            {
+              "text_raw": "130",
+              "confidence": 0.9999834895133972,
+              "bbox_template": [
+                600,
+                901,
+                688,
+                962
+              ],
+              "field_id": "left.bit_diameter",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "130",
+              "confidence": 0.9999447464942932,
+              "bbox_template": [
+                608,
+                1176,
+                681,
+                1236
+              ],
+              "field_id": "left.bit_diameter",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "130",
+              "confidence": 0.9995093941688538,
+              "bbox_template": [
+                604,
+                1307,
+                670,
+                1373
+              ],
+              "field_id": "left.bit_diameter",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "130",
+              "confidence": 0.9996804594993591,
+              "bbox_template": [
+                615,
+                1598,
+                675,
+                1655
+              ],
+              "field_id": "left.bit_diameter",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "110",
+              "confidence": 0.9925574660301208,
+              "bbox_template": [
+                617,
+                1753,
+                671,
+                1812
+              ],
+              "field_id": "left.bit_diameter",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "110",
+              "confidence": 0.9985139966011047,
+              "bbox_template": [
+                600,
+                1826,
+                674,
+                1886
+              ],
+              "field_id": "left.bit_diameter",
+              "review_status": "long_text_review"
+            }
+          ],
+          "status": "recognized"
+        },
+        {
+          "field_id": "left.core_length",
+          "name": "岩心长度",
+          "type": "number",
+          "bbox": [
+            684,
+            478,
+            777,
+            1991
+          ],
+          "items": [
+            {
+              "text_raw": "1.00",
+              "confidence": 0.9973620176315308,
+              "bbox_template": [
+                675,
+                615,
+                779,
+                686
+              ],
+              "field_id": "left.core_length",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "1.15",
+              "confidence": 0.999822199344635,
+              "bbox_template": [
+                688,
+                903,
+                772,
+                961
+              ],
+              "field_id": "left.core_length",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "0.35",
+              "confidence": 0.9999030828475952,
+              "bbox_template": [
+                686,
+                1176,
+                773,
+                1232
+              ],
+              "field_id": "left.core_length",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "0.80",
+              "confidence": 0.9996856451034546,
+              "bbox_template": [
+                689,
+                1305,
+                781,
+                1366
+              ],
+              "field_id": "left.core_length",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "1.15",
+              "confidence": 0.9980043172836304,
+              "bbox_template": [
+                686,
+                1601,
+                758,
+                1661
+              ],
+              "field_id": "left.core_length",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "0.50",
+              "confidence": 0.9798616170883179,
+              "bbox_template": [
+                703,
+                1747,
+                781,
+                1813
+              ],
+              "field_id": "left.core_length",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "1.15",
+              "confidence": 0.9977462887763977,
+              "bbox_template": [
+                699,
+                1832,
+                771,
+                1889
+              ],
+              "field_id": "left.core_length",
+              "review_status": "ok"
+            }
+          ],
+          "status": "recognized"
+        },
+        {
+          "field_id": "left.recovery",
+          "name": "采取率",
+          "type": "number",
+          "bbox": [
+            780,
+            478,
+            876,
+            1991
+          ],
+          "items": [
+            {
+              "text_raw": "100",
+              "confidence": 0.9999659657478333,
+              "bbox_template": [
+                795,
+                621,
+                874,
+                676
+              ],
+              "field_id": "left.recovery",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "100",
+              "confidence": 0.9999668002128601,
+              "bbox_template": [
+                794,
+                905,
+                868,
+                956
+              ],
+              "field_id": "left.recovery",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "100",
+              "confidence": 0.9999454617500305,
+              "bbox_template": [
+                784,
+                1170,
+                862,
+                1224
+              ],
+              "field_id": "left.recovery",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "100",
+              "confidence": 0.9999699592590332,
+              "bbox_template": [
+                788,
+                1309,
+                861,
+                1360
+              ],
+              "field_id": "left.recovery",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "100",
+              "confidence": 0.9999787211418152,
+              "bbox_template": [
+                784,
+                1606,
+                858,
+                1660
+              ],
+              "field_id": "left.recovery",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "80",
+              "confidence": 0.9995616674423218,
+              "bbox_template": [
+                794,
+                1764,
+                849,
+                1810
+              ],
+              "field_id": "left.recovery",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "82",
+              "confidence": 0.9519033432006836,
+              "bbox_template": [
+                791,
+                1825,
+                861,
+                1881
+              ],
+              "field_id": "left.recovery",
+              "review_status": "ok"
+            }
+          ],
+          "status": "recognized"
+        },
+        {
+          "field_id": "left.run_number",
+          "name": "回次编号",
+          "type": "text",
+          "bbox": [
+            879,
+            478,
+            974,
+            1991
+          ],
+          "items": [
+            {
+              "text_raw": "1-3",
+              "confidence": 0.9984667897224426,
+              "bbox_template": [
+                886,
+                621,
+                980,
+                679
+              ],
+              "field_id": "left.run_number",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "4-6",
+              "confidence": 0.998396098613739,
+              "bbox_template": [
+                882,
+                896,
+                980,
+                959
+              ],
+              "field_id": "left.run_number",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "7",
+              "confidence": 0.9996356964111328,
+              "bbox_template": [
+                899,
+                1180,
+                941,
+                1227
+              ],
+              "field_id": "left.run_number",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "8-9",
+              "confidence": 0.9983226656913757,
+              "bbox_template": [
+                873,
+                1308,
+                963,
+                1367
+              ],
+              "field_id": "left.run_number",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "10-12",
+              "confidence": 0.9998143911361694,
+              "bbox_template": [
+                875,
+                1610,
+                980,
+                1656
+              ],
+              "field_id": "left.run_number",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "13",
+              "confidence": 0.9998201131820679,
+              "bbox_template": [
+                894,
+                1766,
+                954,
+                1814
+              ],
+              "field_id": "left.run_number",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "14-15",
+              "confidence": 0.9996421933174133,
+              "bbox_template": [
+                873,
+                1823,
+                980,
+                1877
+              ],
+              "field_id": "left.run_number",
+              "review_status": "long_text_review"
+            }
+          ],
+          "status": "recognized"
+        },
+        {
+          "field_id": "left.lithology",
+          "name": "岩层名称及特征",
+          "type": "long_text",
+          "bbox": [
+            978,
+            478,
+            1553,
+            1991
+          ],
+          "items": [
+            {
+              "text_raw": "0.00-6.20m",
+              "confidence": 0.9938849210739136,
+              "bbox_template": [
+                988,
+                529,
+                1289,
+                602
+              ],
+              "field_id": "left.lithology",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "新黄土浅黄色、硬塑土质",
+              "confidence": 0.9381727576255798,
+              "bbox_template": [
+                987,
+                590,
+                1543,
+                678
+              ],
+              "field_id": "left.lithology",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "不均匀：粉粒含量约60%岩",
+              "confidence": 0.9530273079872131,
+              "bbox_template": [
+                984,
+                656,
+                1538,
+                740
+              ],
+              "field_id": "left.lithology",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "芯易散落.呈散状：0.00—0.40",
+              "confidence": 0.9217199683189392,
+              "bbox_template": [
+                988,
+                720,
+                1553,
+                793
+              ],
+              "field_id": "left.lithology",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "m为耕植土含植物根系",
+              "confidence": 0.9963489770889282,
+              "bbox_template": [
+                985,
+                772,
+                1543,
+                852
+              ],
+              "field_id": "left.lithology",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "2.10—3.00为软塑黄褐色含",
+              "confidence": 0.9847937226295471,
+              "bbox_template": [
+                987,
+                830,
+                1550,
+                902
+              ],
+              "field_id": "left.lithology",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "水量大.",
+              "confidence": 0.9606056213378906,
+              "bbox_template": [
+                983,
+                890,
+                1152,
+                952
+              ],
+              "field_id": "left.lithology",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "6.20—8.70m",
+              "confidence": 0.9596861004829407,
+              "bbox_template": [
+                980,
+                1037,
+                1250,
+                1103
+              ],
+              "field_id": "left.lithology",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "新黄土.黄褐色软塑土质不",
+              "confidence": 0.941724956035614,
+              "bbox_template": [
+                986,
+                1075,
+                1550,
+                1170
+              ],
+              "field_id": "left.lithology",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "均匀.粉粒含量约50%岩芯",
+              "confidence": 0.9584241509437561,
+              "bbox_template": [
+                984,
+                1145,
+                1540,
+                1236
+              ],
+              "field_id": "left.lithology",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "呈碎块状含水量大",
+              "confidence": 0.9970012903213501,
+              "bbox_template": [
+                975,
+                1213,
+                1394,
+                1301
+              ],
+              "field_id": "left.lithology",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "8.70-1490m",
+              "confidence": 0.9824415445327759,
+              "bbox_template": [
+                978,
+                1410,
+                1224,
+                1472
+              ],
+              "field_id": "left.lithology",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "砂岩.灰白色、弱风化、泥质胶",
+              "confidence": 0.8895614743232727,
+              "bbox_template": [
+                972,
+                1450,
+                1552,
+                1544
+              ],
+              "field_id": "left.lithology",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "结.砂质结构（田砂）.矿物成份",
+              "confidence": 0.8784279227256775,
+              "bbox_template": [
+                980,
+                1525,
+                1553,
+                1611
+              ],
+              "field_id": "left.lithology",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "主要为石英，长石.岩芯不完整",
+              "confidence": 0.9137601256370544,
+              "bbox_template": [
+                978,
+                1591,
+                1540,
+                1681
+              ],
+              "field_id": "left.lithology",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "呈短柱状碎块状一般块",
+              "confidence": 0.9925018548965454,
+              "bbox_template": [
+                981,
+                1657,
+                1541,
+                1741
+              ],
+              "field_id": "left.lithology",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "径15-40mm最大块经65mom.一般",
+              "confidence": 0.8689546585083008,
+              "bbox_template": [
+                981,
+                1712,
+                1554,
+                1801
+              ],
+              "field_id": "left.lithology",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "柱长10—15cm最大柱长25cm岩",
+              "confidence": 0.9660810828208923,
+              "bbox_template": [
+                981,
+                1769,
+                1555,
+                1862
+              ],
+              "field_id": "left.lithology",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "质硬锤击声脆不易碎.8.70—",
+              "confidence": 0.9312368035316467,
+              "bbox_template": [
+                982,
+                1827,
+                1551,
+                1933
+              ],
+              "field_id": "left.lithology",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "9.10m为泥岩，紫红色，全风化、",
+              "confidence": 0.9608440399169922,
+              "bbox_template": [
+                990,
+                1908,
+                1537,
+                1984
+              ],
+              "field_id": "left.lithology",
+              "review_status": "long_text_review"
+            }
+          ],
+          "status": "recognized"
+        }
+      ],
+      "unassigned": [],
+      "template_page": 3,
+      "review_required_fields": [],
+      "ocr_status": "processed"
+    },
+    {
+      "side": "right",
+      "alignment_status": "success",
+      "fields": [
+        {
+          "field_id": "right.section",
+          "name": "柱状剖面",
+          "type": "text",
+          "bbox": [
+            99,
+            514,
+            304,
+            2027
+          ],
+          "items": [
+            {
+              "text_raw": "22",
+              "confidence": 0.9535439014434814,
+              "bbox_template": [
+                112,
+                1761,
+                281,
+                1823
+              ],
+              "field_id": "right.section",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "~~~",
+              "confidence": 0.8111927509307861,
+              "bbox_template": [
+                107,
+                1832,
+                285,
+                1895
+              ],
+              "field_id": "right.section",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "22~",
+              "confidence": 0.4446658790111542,
+              "bbox_template": [
+                110,
+                1904,
+                288,
+                1959
+              ],
+              "field_id": "right.section",
+              "review_status": "low_confidence_review"
+            }
+          ],
+          "status": "recognized"
+        },
+        {
+          "field_id": "right.layer_depth",
+          "name": "层深和层厚",
+          "type": "number",
+          "bbox": [
+            307,
+            514,
+            379,
+            2027
+          ],
+          "items": [
+            {
+              "text_raw": "8.7",
+              "confidence": 0.8913702964782715,
+              "bbox_template": [
+                316,
+                1207,
+                370,
+                1248
+              ],
+              "field_id": "right.layer_depth",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "8.7",
+              "confidence": 0.9989769458770752,
+              "bbox_template": [
+                314,
+                1244,
+                367,
+                1288
+              ],
+              "field_id": "right.layer_depth",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "6.2",
+              "confidence": 0.9935007095336914,
+              "bbox_template": [
+                298,
+                1712,
+                357,
+                1759
+              ],
+              "field_id": "right.layer_depth",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "154.9",
+              "confidence": 0.9311473965644836,
+              "bbox_template": [
+                298,
+                1756,
+                365,
+                1804
+              ],
+              "field_id": "right.layer_depth",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "3.5",
+              "confidence": 0.8746654987335205,
+              "bbox_template": [
+                298,
+                1967,
+                357,
+                2026
+              ],
+              "field_id": "right.layer_depth",
+              "review_status": "ok"
+            }
+          ],
+          "status": "recognized"
+        },
+        {
+          "field_id": "right.drilling_condition",
+          "name": "钻进情况",
+          "type": "long_text",
+          "bbox": [
+            382,
+            514,
+            568,
+            2027
+          ],
+          "items": [
+            {
+              "text_raw": "7-8m",
+              "confidence": 0.993607759475708,
+              "bbox_template": [
+                412,
+                844,
+                574,
+                924
+              ],
+              "field_id": "right.drilling_condition",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "漏水",
+              "confidence": 0.9858274459838867,
+              "bbox_template": [
+                411,
+                920,
+                568,
+                1032
+              ],
+              "field_id": "right.drilling_condition",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "严重",
+              "confidence": 0.9993047714233398,
+              "bbox_template": [
+                401,
+                988,
+                552,
+                1121
+              ],
+              "field_id": "right.drilling_condition",
+              "review_status": "ok"
+            }
+          ],
+          "status": "recognized"
+        },
+        {
+          "field_id": "right.casing_diameter",
+          "name": "套管直径",
+          "type": "number",
+          "bbox": [
+            572,
+            514,
+            646,
+            2027
+          ],
+          "items": [],
+          "status": "empty_or_not_detected"
+        },
+        {
+          "field_id": "right.casing_depth",
+          "name": "套管累计深度",
+          "type": "number",
+          "bbox": [
+            649,
+            514,
+            729,
+            2027
+          ],
+          "items": [],
+          "status": "empty_or_not_detected"
+        },
+        {
+          "field_id": "right.penetration_count",
+          "name": "标贯贯入击数",
+          "type": "number",
+          "bbox": [
+            733,
+            514,
+            810,
+            2027
+          ],
+          "items": [
+            {
+              "text_raw": "标",
+              "confidence": 0.8752330541610718,
+              "bbox_template": [
+                729,
+                680,
+                814,
+                758
+              ],
+              "field_id": "right.penetration_count",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "3/10",
+              "confidence": 0.9982356429100037,
+              "bbox_template": [
+                738,
+                734,
+                805,
+                805
+              ],
+              "field_id": "right.penetration_count",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "4/10",
+              "confidence": 0.9968504309654236,
+              "bbox_template": [
+                737,
+                787,
+                805,
+                855
+              ],
+              "field_id": "right.penetration_count",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "3/10",
+              "confidence": 0.8631079792976379,
+              "bbox_template": [
+                746,
+                982,
+                812,
+                1046
+              ],
+              "field_id": "right.penetration_count",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "4/10",
+              "confidence": 0.9088855981826782,
+              "bbox_template": [
+                748,
+                1034,
+                815,
+                1089
+              ],
+              "field_id": "right.penetration_count",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "2/10",
+              "confidence": 0.8588494062423706,
+              "bbox_template": [
+                744,
+                1075,
+                819,
+                1158
+              ],
+              "field_id": "right.penetration_count",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "标3",
+              "confidence": 0.8294976949691772,
+              "bbox_template": [
+                732,
+                1230,
+                809,
+                1308
+              ],
+              "field_id": "right.penetration_count",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "1/10",
+              "confidence": 0.9282494783401489,
+              "bbox_template": [
+                734,
+                1284,
+                812,
+                1357
+              ],
+              "field_id": "right.penetration_count",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "210",
+              "confidence": 0.996444046497345,
+              "bbox_template": [
+                732,
+                1335,
+                808,
+                1404
+              ],
+              "field_id": "right.penetration_count",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "2/10",
+              "confidence": 0.8716769218444824,
+              "bbox_template": [
+                732,
+                1386,
+                804,
+                1465
+              ],
+              "field_id": "right.penetration_count",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "动",
+              "confidence": 0.9883286952972412,
+              "bbox_template": [
+                733,
+                1555,
+                805,
+                1632
+              ],
+              "field_id": "right.penetration_count",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "5/10",
+              "confidence": 0.9692779183387756,
+              "bbox_template": [
+                740,
+                1605,
+                805,
+                1669
+              ],
+              "field_id": "right.penetration_count",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "810",
+              "confidence": 0.9722280502319336,
+              "bbox_template": [
+                739,
+                1650,
+                804,
+                1712
+              ],
+              "field_id": "right.penetration_count",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "1110",
+              "confidence": 0.80875563621521,
+              "bbox_template": [
+                737,
+                1697,
+                803,
+                1755
+              ],
+              "field_id": "right.penetration_count",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "50/5",
+              "confidence": 0.9425078630447388,
+              "bbox_template": [
+                731,
+                1738,
+                800,
+                1811
+              ],
+              "field_id": "right.penetration_count",
+              "review_status": "ok"
+            }
+          ],
+          "status": "recognized"
+        },
+        {
+          "field_id": "right.rod_length",
+          "name": "钻杆长度",
+          "type": "number",
+          "bbox": [
+            814,
+            514,
+            883,
+            2027
+          ],
+          "items": [
+            {
+              "text_raw": "520",
+              "confidence": 0.999476969242096,
+              "bbox_template": [
+                805,
+                749,
+                892,
+                818
+              ],
+              "field_id": "right.rod_length",
+              "review_status": "cross_column_review"
+            },
+            {
+              "text_raw": "7.40",
+              "confidence": 0.9995091557502747,
+              "bbox_template": [
+                807,
+                980,
+                892,
+                1041
+              ],
+              "field_id": "right.rod_length",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "9.30",
+              "confidence": 0.9990346431732178,
+              "bbox_template": [
+                805,
+                1317,
+                889,
+                1387
+              ],
+              "field_id": "right.rod_length",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "10.80",
+              "confidence": 0.985027015209198,
+              "bbox_template": [
+                805,
+                1631,
+                892,
+                1702
+              ],
+              "field_id": "right.rod_length",
+              "review_status": "cross_column_review"
+            }
+          ],
+          "status": "recognized"
+        },
+        {
+          "field_id": "right.corrected_hits",
+          "name": "校正击数",
+          "type": "number",
+          "bbox": [
+            886,
+            514,
+            953,
+            2027
+          ],
+          "items": [],
+          "status": "empty_or_not_detected"
+        },
+        {
+          "field_id": "right.initial_water_level",
+          "name": "初见水位",
+          "type": "number",
+          "bbox": [
+            957,
+            514,
+            1025,
+            2027
+          ],
+          "items": [],
+          "status": "empty_or_not_detected"
+        },
+        {
+          "field_id": "right.stable_water_level",
+          "name": "稳定水位",
+          "type": "number",
+          "bbox": [
+            1029,
+            514,
+            1102,
+            2027
+          ],
+          "items": [
+            {
+              "text_raw": "8.70",
+              "confidence": 0.8218764066696167,
+              "bbox_template": [
+                1025,
+                524,
+                1099,
+                600
+              ],
+              "field_id": "right.stable_water_level",
+              "review_status": "long_text_review"
+            }
+          ],
+          "status": "recognized"
+        },
+        {
+          "field_id": "right.stable_time",
+          "name": "稳定时间",
+          "type": "number",
+          "bbox": [
+            1106,
+            514,
+            1178,
+            2027
+          ],
+          "items": [
+            {
+              "text_raw": "24",
+              "confidence": 0.9976568222045898,
+              "bbox_template": [
+                1109,
+                548,
+                1163,
+                592
+              ],
+              "field_id": "right.stable_time",
+              "review_status": "ok"
+            }
+          ],
+          "status": "recognized"
+        },
+        {
+          "field_id": "right.water_sample_number",
+          "name": "水样号数",
+          "type": "text",
+          "bbox": [
+            1182,
+            514,
+            1250,
+            2027
+          ],
+          "items": [],
+          "status": "empty_or_not_detected"
+        },
+        {
+          "field_id": "right.soil_sample_number",
+          "name": "岩土号数",
+          "type": "text",
+          "bbox": [
+            1254,
+            514,
+            1324,
+            2027
+          ],
+          "items": [
+            {
+              "text_raw": "挖H",
+              "confidence": 0.6620051860809326,
+              "bbox_template": [
+                1248,
+                541,
+                1330,
+                614
+              ],
+              "field_id": "right.soil_sample_number",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "1.00",
+              "confidence": 0.9686102867126465,
+              "bbox_template": [
+                1248,
+                603,
+                1323,
+                648
+              ],
+              "field_id": "right.soil_sample_number",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "挖12",
+              "confidence": 0.7929220199584961,
+              "bbox_template": [
+                1248,
+                634,
+                1330,
+                701
+              ],
+              "field_id": "right.soil_sample_number",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "1.20",
+              "confidence": 0.9994674921035767,
+              "bbox_template": [
+                1248,
+                690,
+                1327,
+                731
+              ],
+              "field_id": "right.soil_sample_number",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "元2-1",
+              "confidence": 0.953728973865509,
+              "bbox_template": [
+                1248,
+                756,
+                1327,
+                812
+              ],
+              "field_id": "right.soil_sample_number",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "3.00",
+              "confidence": 0.9994043707847595,
+              "bbox_template": [
+                1248,
+                800,
+                1326,
+                852
+              ],
+              "field_id": "right.soil_sample_number",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "元2—2",
+              "confidence": 0.6790117025375366,
+              "bbox_template": [
+                1248,
+                839,
+                1330,
+                896
+              ],
+              "field_id": "right.soil_sample_number",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "3.20",
+              "confidence": 0.9992022514343262,
+              "bbox_template": [
+                1249,
+                884,
+                1330,
+                938
+              ],
+              "field_id": "right.soil_sample_number",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "元3-1",
+              "confidence": 0.8537688851356506,
+              "bbox_template": [
+                1248,
+                969,
+                1327,
+                1018
+              ],
+              "field_id": "right.soil_sample_number",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "5.00",
+              "confidence": 0.988259494304657,
+              "bbox_template": [
+                1250,
+                1009,
+                1324,
+                1046
+              ],
+              "field_id": "right.soil_sample_number",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "原3—2",
+              "confidence": 0.7851007580757141,
+              "bbox_template": [
+                1248,
+                1036,
+                1330,
+                1085
+              ],
+              "field_id": "right.soil_sample_number",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "5.20",
+              "confidence": 0.9994502663612366,
+              "bbox_template": [
+                1248,
+                1071,
+                1330,
+                1117
+              ],
+              "field_id": "right.soil_sample_number",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "阮4",
+              "confidence": 0.6207210421562195,
+              "bbox_template": [
+                1251,
+                1283,
+                1330,
+                1337
+              ],
+              "field_id": "right.soil_sample_number",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "7.00",
+              "confidence": 0.999165415763855,
+              "bbox_template": [
+                1250,
+                1324,
+                1330,
+                1376
+              ],
+              "field_id": "right.soil_sample_number",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "元4-2",
+              "confidence": 0.7847159504890442,
+              "bbox_template": [
+                1248,
+                1369,
+                1330,
+                1421
+              ],
+              "field_id": "right.soil_sample_number",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "7.20",
+              "confidence": 0.9184484481811523,
+              "bbox_template": [
+                1252,
+                1411,
+                1330,
+                1455
+              ],
+              "field_id": "right.soil_sample_number",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "元5",
+              "confidence": 0.7540040016174316,
+              "bbox_template": [
+                1251,
+                1456,
+                1326,
+                1511
+              ],
+              "field_id": "right.soil_sample_number",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "7.40",
+              "confidence": 0.9992513656616211,
+              "bbox_template": [
+                1249,
+                1498,
+                1327,
+                1547
+              ],
+              "field_id": "right.soil_sample_number",
+              "review_status": "long_text_review"
+            }
+          ],
+          "status": "recognized"
+        },
+        {
+          "field_id": "right.remarks",
+          "name": "注",
+          "type": "long_text",
+          "bbox": [
+            1328,
+            514,
+            1553,
+            2027
+          ],
+          "items": [
+            {
+              "text_raw": "经水提净",
+              "confidence": 0.905543327331543,
+              "bbox_template": [
+                1331,
+                516,
+                1532,
+                605
+              ],
+              "field_id": "right.remarks",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "放置二十四",
+              "confidence": 0.8432372212409973,
+              "bbox_template": [
+                1338,
+                589,
+                1550,
+                669
+              ],
+              "field_id": "right.remarks",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "小时测得",
+              "confidence": 0.8903908133506775,
+              "bbox_template": [
+                1333,
+                653,
+                1557,
+                727
+              ],
+              "field_id": "right.remarks",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "水位为.8.70",
+              "confidence": 0.9026452898979187,
+              "bbox_template": [
+                1327,
+                724,
+                1557,
+                797
+              ],
+              "field_id": "right.remarks",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "（特殊样）",
+              "confidence": 0.8242962956428528,
+              "bbox_template": [
+                1323,
+                1465,
+                1494,
+                1529
+              ],
+              "field_id": "right.remarks",
+              "review_status": "ok"
+            },
+            {
+              "text_raw": "标是不成改动",
+              "confidence": 0.9153997898101807,
+              "bbox_template": [
+                1329,
+                1605,
+                1556,
+                1677
+              ],
+              "field_id": "right.remarks",
+              "review_status": "long_text_review"
+            },
+            {
+              "text_raw": "探",
+              "confidence": 0.7420657873153687,
+              "bbox_template": [
+                1325,
+                1666,
+                1399,
+                1728
+              ],
+              "field_id": "right.remarks",
+              "review_status": "ok"
+            }
+          ],
+          "status": "recognized"
+        }
+      ],
+      "unassigned": [],
+      "template_page": 4,
+      "review_required_fields": [],
+      "ocr_status": "processed"
+    }
+  ]
+}

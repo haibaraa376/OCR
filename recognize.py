@@ -1,17 +1,18 @@
 """按模板字段识别，保存原始 OCR 与待核对状态。"""
 from pathlib import Path
+from os import environ
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from paddleocr import PaddleOCR
 
+FONT_PATH = Path(environ.get("WINDIR", "C:/Windows")) / "Fonts" / "msyh.ttc"
+
 
 def recognize(alignment, template, template_dir, output_dir):
-    ocr = PaddleOCR(text_detection_model_name="PP-OCRv6_medium_det",
-                    text_recognition_model_name="PP-OCRv6_medium_rec", device="gpu:0",
-                    use_doc_orientation_classify=False, use_doc_unwarping=False,
-                    use_textline_orientation=False)
-    result = {"source_image": alignment["source_image"], "coordinate_system": "rendered_pixels_200dpi",
+    ocr = None
+    result = {"template_id": template["template_id"], "source_image": alignment["source_image"],
+              "coordinate_system": "rendered_pixels_200dpi",
               "model": "PP-OCRv6_medium_det+PP-OCRv6_medium_rec", "pages": []}
     images_dir = Path(output_dir) / "images"
     images_dir.mkdir(parents=True, exist_ok=True)
@@ -19,10 +20,22 @@ def recognize(alignment, template, template_dir, output_dir):
         record = {"side": page["side"], "alignment_status": page["status"], "fields": [], "unassigned": []}
         result["pages"].append(record)
         if page["status"] != "success":
+            record["ocr_status"] = "skipped"
             record["reason"] = page["reason"]
             continue
         definition = next(p for p in template["pages"] if p["pdf_page"] == page["template_page"])
-        fields = definition["fields"]
+        record["template_page"] = definition["pdf_page"]
+        fields = [f for f in definition["fields"] if f.get("review_status") != "review_required"]
+        record["review_required_fields"] = [f["id"] for f in definition["fields"] if f not in fields]
+        if not fields:
+            record.update(ocr_status="skipped", reason="所匹配的模板页没有可用字段，请审核 template.json。")
+            continue
+        if ocr is None:
+            ocr = PaddleOCR(text_detection_model_name="PP-OCRv6_medium_det",
+                            text_recognition_model_name="PP-OCRv6_medium_rec", device="gpu:0",
+                            use_doc_orientation_classify=False, use_doc_unwarping=False,
+                            use_textline_orientation=False)
+        record["ocr_status"] = "processed"
         aligned = cv2.imread(str(Path(output_dir) / page["aligned_image"]))
         ref = cv2.imread(str(Path(template_dir) / page["template_image"]))
         preview = aligned.copy()
@@ -95,7 +108,7 @@ def recognize(alignment, template, template_dir, output_dir):
                 color = (0, 50, 210, 255) if item["review_status"] == "ok" else (220, 90, 0, 255)
                 size = min(20, max(9, d-b))
                 while size > 8:
-                    font = ImageFont.truetype("C:/Windows/Fonts/msyh.ttc", size)
+                    font = ImageFont.truetype(str(FONT_PATH), size)
                     if ImageDraw.Draw(filled).textbbox((0, 0), item["text_raw"], font=font)[2] <= x1-max(a, x0+2)-2:
                         break
                     size -= 1
@@ -106,7 +119,7 @@ def recognize(alignment, template, template_dir, output_dir):
                 cv2.rectangle(preview, (a, b), (c, d), (0, 180, 0) if item["review_status"] == "ok" else (0, 120, 255), 2)
         for item in record["unassigned"]:
             a, b, c, d = item["bbox_template"]
-            font = ImageFont.truetype("C:/Windows/Fonts/msyh.ttc", min(18, max(9, d-b)))
+            font = ImageFont.truetype(str(FONT_PATH), min(18, max(9, d-b)))
             ImageDraw.Draw(filled).text((a, b), item["text_raw"], font=font, fill=(220, 90, 0, 255))
             cv2.rectangle(preview, (a, b), (c, d), (0, 120, 255), 2)
         cv2.imwrite(str(images_dir / f"ocr_boxes_{index:02d}.png"), preview)

@@ -2,8 +2,7 @@
 from pathlib import Path
 from docx import Document
 from docx.oxml import parse_xml
-from docx.shared import Inches
-from docx.enum.text import WD_BREAK
+from docx.shared import Pt
 from xml.sax.saxutils import escape
 
 
@@ -32,22 +31,27 @@ def _shape(paragraph, text, x, y, width, height, font_pt, color, image_rel=None)
 def export_word(result, alignment, template, template_dir, output_path):
     doc = Document()
     section = doc.sections[0]
-    section.page_width = Inches(595 / 72)
-    section.page_height = Inches(842 / 72)
-    section.top_margin = section.bottom_margin = Inches(0)
-    section.left_margin = section.right_margin = Inches(0)
-    for index, (page, aligned_page) in enumerate(zip(result["pages"], alignment["pages"])):
-        if index:
-            doc.add_page_break()
-        if aligned_page["status"] != "success":
+    previous_size = None
+    for page, aligned_page in zip(result["pages"], alignment["pages"]):
+        if aligned_page["status"] != "success" or page.get("ocr_status") == "skipped":
             continue
         definition = next(p for p in template["pages"] if p["pdf_page"] == aligned_page["template_page"])
+        width_pt, height_pt = definition["size_pt"]
+        new_size = (width_pt, height_pt)
+        if previous_size is not None and new_size != previous_size:
+            section = doc.add_section()
+        section.page_width, section.page_height = Pt(width_pt), Pt(height_pt)
+        section.top_margin = section.bottom_margin = Pt(0)
+        section.left_margin = section.right_margin = Pt(0)
         picture = Path(template_dir) / definition["image"]
         paragraph = doc.add_paragraph()
+        paragraph.paragraph_format.page_break_before = previous_size == new_size
+        previous_size = new_size
         paragraph.paragraph_format.space_after = 0
         image_part = paragraph.part.get_or_add_image(str(picture))[0]
-        _shape(paragraph, "", 0, 0, 595, 842, 0, "000000", image_part)
-        factor = 72 / 200
+        _shape(paragraph, "", 0, 0, width_pt, height_pt, 0, "000000", image_part)
+        # 像素以 PDF 渲染 DPI 换算为 Word 的页面点数。
+        factor = 72 / definition["dpi"]
         for field in page["fields"]:
             right = field["bbox"][2]
             for item in field["items"]:

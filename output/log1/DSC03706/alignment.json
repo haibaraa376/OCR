@@ -1,0 +1,36 @@
+{
+  "template_id": "log1",
+  "input_layout": "uncertain",
+  "input_layout_candidate": "spread_candidate",
+  "source_image": "F:\\Apps\\Works\\vscode_works\\handwritten_ocr2\\input\\12-LZD-10\\DSC03706.JPG",
+  "source_size": [
+    3072,
+    2048
+  ],
+  "seam_x_original": 1479,
+  "coordinate_system": "original_photo_to_rendered_template_pixels_200dpi",
+  "pages": [
+    {
+      "side": "left",
+      "crop_box_original": [
+        0,
+        0,
+        1525,
+        2048
+      ],
+      "status": "failed",
+      "reason": "PDF 第 1 页：表格结构不一致（重合度 0.506，未对齐竖线 x=[826]）; PDF 第 3 页：表格结构不一致（重合度 0.654，未对齐竖线 x=[1147]）; PDF 第 4 页：表格结构不一致（重合度 0.420，未对齐竖线 x=[647, 731, 1102, 1180, 1252, 1380]）; PDF 第 5 页：表格结构不一致（重合度 0.674，未对齐竖线 x=[1112]）; PDF 第 7 页：表格结构不一致（重合度 0.655，未对齐竖线 x=[1097]）"
+    },
+    {
+      "side": "right",
+      "crop_box_original": [
+        1433,
+        0,
+        3072,
+        2048
+      ],
+      "status": "failed",
+      "reason": "PDF 第 1 页：表格结构不一致（重合度 0.529，未对齐竖线 x=[826]）; PDF 第 3 页：表格结构不一致（重合度 0.759，未对齐竖线 x=[155, 454]）; PDF 第 4 页：表格结构不一致（重合度 0.837，未对齐竖线 x=[1380]）; PDF 第 5 页：表格结构不一致（重合度 0.743，未对齐竖线 x=[155, 454]）; PDF 第 7 页：表格结构不一致（重合度 0.748，未对齐竖线 x=[155, 454]）"
+    }
+  ]
+}

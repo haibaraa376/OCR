@@ -1,0 +1,193 @@
+{
+  "source_image": "F:\\Apps\\Works\\vscode_works\\handwritten_ocr2\\input\\12-LZD-10\\DSC03707.JPG",
+  "source_size": [
+    3072,
+    2048
+  ],
+  "seam_x_original": 1450,
+  "coordinate_system": "original_photo_to_rendered_template_pixels_200dpi",
+  "pages": [
+    {
+      "side": "left",
+      "crop_box_original": [
+        0,
+        0,
+        1496,
+        2048
+      ],
+      "status": "success",
+      "template_type": "left",
+      "template_page": 3,
+      "template_image": "rendered/left.png",
+      "matrix_original_to_template": [
+        [
+          1.2278445290747484,
+          0.028694331394180574,
+          -96.37826376879849
+        ],
+        [
+          0.023100884698047074,
+          1.0751389824371282,
+          -3.3075426175127385
+        ],
+        [
+          3.0015309023789484e-05,
+          1.0596489461461967e-05,
+          1.0
+        ]
+      ],
+      "line_overlap": 0.777640860791142,
+      "feature_matches": 128,
+      "ransac_inliers": 17,
+      "aligned_image": "images/page_01.png",
+      "method": "table_frame",
+      "local_x_knots_target_to_base": [
+        [
+          98.0,
+          97.0
+        ],
+        [
+          155.0,
+          156.0
+        ],
+        [
+          381.0,
+          378.0
+        ],
+        [
+          454.0,
+          456.0
+        ],
+        [
+          530.0,
+          538.0
+        ],
+        [
+          607.0,
+          612.0
+        ],
+        [
+          682.0,
+          695.0
+        ],
+        [
+          778.0,
+          793.0
+        ],
+        [
+          878.0,
+          891.0
+        ],
+        [
+          974.0,
+          981.0
+        ],
+        [
+          1555.0,
+          1550.0
+        ]
+      ],
+      "local_correction": "applied",
+      "overlay_image": "images/overlay_01.png"
+    },
+    {
+      "side": "right",
+      "crop_box_original": [
+        1404,
+        0,
+        3072,
+        2048
+      ],
+      "status": "success",
+      "template_type": "right",
+      "template_page": 4,
+      "template_image": "rendered/right.png",
+      "matrix_original_to_template": [
+        [
+          1.0584498365125394,
+          0.0031641913627254766,
+          -1803.6586864647288
+        ],
+        [
+          -0.0664666384252124,
+          0.971260057212391,
+          137.2138573341435
+        ],
+        [
+          -5.1002271512692426e-05,
+          1.366244834035896e-05,
+          1.0
+        ]
+      ],
+      "line_overlap": 0.8516456261316004,
+      "feature_matches": 129,
+      "ransac_inliers": 17,
+      "aligned_image": "images/page_02.png",
+      "method": "table_frame",
+      "local_x_knots_target_to_base": [
+        [
+          98.0,
+          102.0
+        ],
+        [
+          306.0,
+          294.0
+        ],
+        [
+          381.0,
+          370.0
+        ],
+        [
+          570.0,
+          553.0
+        ],
+        [
+          647.0,
+          635.0
+        ],
+        [
+          731.0,
+          707.0
+        ],
+        [
+          811.0,
+          792.0
+        ],
+        [
+          883.0,
+          868.0
+        ],
+        [
+          954.0,
+          937.0
+        ],
+        [
+          1027.0,
+          1021.0
+        ],
+        [
+          1102.0,
+          1094.0
+        ],
+        [
+          1180.0,
+          1164.0
+        ],
+        [
+          1252.0,
+          1241.0
+        ],
+        [
+          1327.0,
+          1319.0
+        ],
+        [
+          1555.0,
+          1553.0
+        ]
+      ],
+      "local_correction": "applied",
+      "overlay_image": "images/overlay_02.png"
+    }
+  ]
+}
