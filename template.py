@@ -8,6 +8,49 @@ import cv2
 import pymupdf
 
 DPI = 200
+VERSION = 2
+
+
+def _layout_id(page):
+    # 只使用几何结构。表头、页码和字段名称不参与版式分组。
+    geometry = [page["size_pt"], [
+        [t["bbox_pt"], t["row_count"], t["column_count"],
+         [[list(map(lambda v: round(v, 1), cell)) if cell else None for cell in row]
+          for row in t["cells_pt"]]]
+        for t in page["tables"]]]
+    if not page["tables"]:
+        geometry.append(page["pdf_page"])
+    return "layout_" + hashlib.sha256(json.dumps(geometry).encode()).hexdigest()[:12]
+
+
+def _page_metadata(pages):
+    for page in pages:
+        page["layout_id"] = _layout_id(page)
+    for page in pages:
+        # 已有角色由用户确认或调整时，保留已有值。
+        if "page_role" in page:
+            continue
+        text = "".join("".join(w["text"].split()) for w in page["printed_words"])
+        page_area = page["size_px"][0] * page["size_px"][1]
+        blank_area = sum((x1-x0)*(y1-y0) for f in page["fields"]
+                         if f.get("review_status") != "review_required"
+                         for x0, y0, x1, y1 in [f["bbox"]])
+        pt_area = page["size_pt"][0] * page["size_pt"][1]
+        table_ratio = max(((r[2]-r[0])*(r[3]-r[1])/pt_area for r in
+                           (t["bbox_pt"] for t in page["tables"])), default=0)
+        repeated = sum(p["layout_id"] == page["layout_id"] for p in pages) > 1
+        if any(word in text for word in ("使用说明", "填写说明", "供记录参考")) and blank_area < .30*page_area:
+            role, reason = "instruction", "说明文字且可靠填写区较少"
+        elif (page["type"] == "cover" or ("钻探日志" in text and "工程名称" in text and not page["tables"])):
+            role, reason = "cover", "日志标题与封面信息"
+        elif (page["type"] in ("left", "right") or
+              (table_ratio > .12 and blank_area > (.13 if repeated else .18)*page_area
+               and sum(f.get("review_status") != "review_required" for f in page["fields"]) >= 2)):
+            role, reason = "fillable", "存在表头和大面积空白填写区"
+        else:
+            role, reason = "unknown", "填写区或页面角色证据不足"
+        page.update(page_role=role, fillable=role == "fillable",
+                    review_required=role == "unknown", classification_basis=reason)
 
 
 def _fields_digest(pages):
@@ -124,10 +167,19 @@ def build_template(template_dir, rebuild=False):
             # 手工编辑字段但未打标签时，也保护现有字段免于重建覆盖。
             if cached.get("generated_fields_sha256"):
                 locked = locked or cached["generated_fields_sha256"] != _fields_digest(cached["pages"])
+            locked = locked or any(p.get("classification_source") == "manual" for p in cached["pages"])
         except (ValueError, KeyError, TypeError, AttributeError) as error:
             raise ValueError(f"模板配置无效，请修正或移走配置后初始化：{manifest}") from error
         if not rebuild and valid and cached.get("source_sha256") == fingerprint:
-            return cached
+            if cached.get("version", 1) >= VERSION:
+                return cached
+            if locked:
+                # 旧版锁定配置只补分类和版式元数据。
+                _page_metadata(cached["pages"])
+                cached["version"] = VERSION
+                manifest.write_text(json.dumps(cached, ensure_ascii=False, indent=2), encoding="utf-8")
+                return cached
+            rebuild = True
         if locked:
             raise ValueError(f"模板配置已锁定或含人工字段，请备份后移走配置再初始化：{manifest}")
         if not rebuild:
@@ -137,37 +189,33 @@ def build_template(template_dir, rebuild=False):
 
     rendered = template_dir / "rendered"
     rendered.mkdir(exist_ok=True)
-    pages, layouts = [], {}
+    pages = []
     with pymupdf.open(source) as pdf:
         for pdf_page in pdf:
             page, pix = _parse_page(pdf_page)
-            # 比较表格几何与表头，忽略页码等表格外印刷内容。
-            signature = json.dumps([page["size_pt"], page["tables"],
-                                    [(f["name"], f["bbox"], f["review_status"]) for f in page["fields"]]],
-                                   ensure_ascii=False)
-            previous = layouts.get(signature) if page["tables"] else None
-            if previous:
-                for key in ("reference_page", "image", "field_preview", "fields"):
-                    page[key] = previous[key]
-            else:
-                name = f"page_{page['pdf_page']:02}"
-                page.update(reference_page=page["pdf_page"], image=f"rendered/{name}.png",
-                            field_preview=f"rendered/{name}_fields.png")
-                path = template_dir / page["image"]
-                pix.save(path)
-                preview = cv2.imread(str(path))
-                for table in page["tables"]:
-                    box = pymupdf.Rect(table["bbox_pt"]) * pymupdf.Matrix(*page["pdf_to_pixel"])
-                    cv2.rectangle(preview, tuple(map(round, box.tl)), tuple(map(round, box.br)), (255, 100, 0), 2)
-                for field in page["fields"]:
-                    x0, y0, x1, y1 = field["bbox"]
-                    color = (0, 90, 255) if field["review_status"] == "review_required" else (0, 130, 0)
-                    cv2.rectangle(preview, (x0, y0), (x1, y1), color, 2)
-                    cv2.putText(preview, field["id"], (x0+2, y0+17), cv2.FONT_HERSHEY_SIMPLEX, .43, color, 1)
-                cv2.imwrite(str(template_dir / page["field_preview"]), preview)
-                layouts[signature] = page
+            name = f"page_{page['pdf_page']:02}"
+            page.update(image=f"rendered/{name}.png", field_preview=f"rendered/{name}_fields.png")
+            path = template_dir / page["image"]
+            pix.save(path)
+            preview = cv2.imread(str(path))
+            for table in page["tables"]:
+                box = pymupdf.Rect(table["bbox_pt"]) * pymupdf.Matrix(*page["pdf_to_pixel"])
+                cv2.rectangle(preview, tuple(map(round, box.tl)), tuple(map(round, box.br)), (255, 100, 0), 2)
+            for field in page["fields"]:
+                x0, y0, x1, y1 = field["bbox"]
+                color = (0, 90, 255) if field["review_status"] == "review_required" else (0, 130, 0)
+                cv2.rectangle(preview, (x0, y0), (x1, y1), color, 2)
+                cv2.putText(preview, field["id"], (x0+2, y0+17), cv2.FONT_HERSHEY_SIMPLEX, .43, color, 1)
+            cv2.imwrite(str(template_dir / page["field_preview"]), preview)
             pages.append(page)
-    data = {"template_id": template_dir.name, "version": 1, "source_pdf": source.name,
+    _page_metadata(pages)
+    references = {}
+    for page in pages:
+        if page["fillable"]:
+            page["reference_page"] = references.setdefault(page["layout_id"], page["pdf_page"])
+        else:
+            page["reference_page"] = page["pdf_page"]
+    data = {"template_id": template_dir.name, "version": VERSION, "source_pdf": source.name,
             "source_sha256": fingerprint, "dpi": DPI, "coordinate_system": "rendered_pixels_200dpi",
             "pdf_coordinate_system": "unrotated_pdf_points_top_left",
             "generated_fields_sha256": _fields_digest(pages), "pages": pages}

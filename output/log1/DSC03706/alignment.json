@@ -19,7 +19,224 @@
         2048
       ],
       "status": "failed",
-      "reason": "PDF 第 1 页：表格结构不一致（重合度 0.506，未对齐竖线 x=[826]）; PDF 第 3 页：表格结构不一致（重合度 0.654，未对齐竖线 x=[1147]）; PDF 第 4 页：表格结构不一致（重合度 0.420，未对齐竖线 x=[647, 731, 1102, 1180, 1252, 1380]）; PDF 第 5 页：表格结构不一致（重合度 0.674，未对齐竖线 x=[1112]）; PDF 第 7 页：表格结构不一致（重合度 0.655，未对齐竖线 x=[1097]）"
+      "reason": "关键列分界有长线对应，但位置明显变化",
+      "quality": {
+        "line_overlap": 0.6742186530518179,
+        "template_line_coverage": 0.6742186530518179,
+        "photo_line_coverage": 0.5222600490963643,
+        "vertical_match_ratio": 0.6666666666666666,
+        "horizontal_match_ratio": 0.5714285714285714,
+        "matched_vertical_count": 10,
+        "template_vertical_count": 15,
+        "matched_horizontal_count": 4,
+        "template_horizontal_count": 7,
+        "median_line_error_px": 5.25,
+        "p90_line_error_px": 10.0,
+        "frame_max_error_px": 8.602325439453125,
+        "unmatched_vertical_lines": [
+          99,
+          124,
+          382,
+          877,
+          1112
+        ],
+        "unmatched_key_vertical_lines": [
+          1112
+        ],
+        "moved_key_vertical_lines": [
+          {
+            "template_x": 1112,
+            "photo_x": 971,
+            "error_px": 141
+          }
+        ]
+      },
+      "best_candidate_page": 5,
+      "layout_id": "layout_3f6d38b773f3",
+      "candidate_pdf_pages": [
+        5
+      ],
+      "candidate_score_gap": null,
+      "top_score_gap": 0.0072127182273301615,
+      "actual_pdf_page": null,
+      "candidates": [
+        {
+          "reference_page": 5,
+          "layout_id": "layout_3f6d38b773f3",
+          "score": 0.6189224932231797,
+          "status": "failed",
+          "reason": "关键列分界有长线对应，但位置明显变化",
+          "quality": {
+            "line_overlap": 0.6742186530518179,
+            "template_line_coverage": 0.6742186530518179,
+            "photo_line_coverage": 0.5222600490963643,
+            "vertical_match_ratio": 0.6666666666666666,
+            "horizontal_match_ratio": 0.5714285714285714,
+            "matched_vertical_count": 10,
+            "template_vertical_count": 15,
+            "matched_horizontal_count": 4,
+            "template_horizontal_count": 7,
+            "median_line_error_px": 5.25,
+            "p90_line_error_px": 10.0,
+            "frame_max_error_px": 8.602325439453125,
+            "unmatched_vertical_lines": [
+              99,
+              124,
+              382,
+              877,
+              1112
+            ],
+            "unmatched_key_vertical_lines": [
+              1112
+            ],
+            "moved_key_vertical_lines": [
+              {
+                "template_x": 1112,
+                "photo_x": 971,
+                "error_px": 141
+              }
+            ]
+          }
+        },
+        {
+          "reference_page": 3,
+          "layout_id": "layout_374411e49f88",
+          "score": 0.6117097749958496,
+          "status": "failed",
+          "reason": "关键列分界有长线对应，但位置明显变化",
+          "quality": {
+            "line_overlap": 0.6535964550700742,
+            "template_line_coverage": 0.6535964550700742,
+            "photo_line_coverage": 0.5222802533614846,
+            "vertical_match_ratio": 0.6666666666666666,
+            "horizontal_match_ratio": 0.5714285714285714,
+            "matched_vertical_count": 10,
+            "template_vertical_count": 15,
+            "matched_horizontal_count": 4,
+            "template_horizontal_count": 7,
+            "median_line_error_px": 5.0,
+            "p90_line_error_px": 10.700000000000001,
+            "frame_max_error_px": 8.602325439453125,
+            "unmatched_vertical_lines": [
+              97,
+              122,
+              380,
+              877,
+              1146
+            ],
+            "unmatched_key_vertical_lines": [
+              1147
+            ],
+            "moved_key_vertical_lines": [
+              {
+                "template_x": 1147,
+                "photo_x": 971,
+                "error_px": 176
+              }
+            ]
+          }
+        },
+        {
+          "reference_page": 7,
+          "layout_id": "layout_4ee4f0735e84",
+          "score": 0.601598406488768,
+          "status": "failed",
+          "reason": "关键列分界有长线对应，但位置明显变化",
+          "quality": {
+            "line_overlap": 0.6553190756620864,
+            "template_line_coverage": 0.6553190756620864,
+            "photo_line_coverage": 0.5222802533614846,
+            "vertical_match_ratio": 0.6666666666666666,
+            "horizontal_match_ratio": 0.5,
+            "matched_vertical_count": 10,
+            "template_vertical_count": 15,
+            "matched_horizontal_count": 4,
+            "template_horizontal_count": 8,
+            "median_line_error_px": 5.0,
+            "p90_line_error_px": 10.700000000000001,
+            "frame_max_error_px": 8.602325439453125,
+            "unmatched_vertical_lines": [
+              97,
+              124,
+              380,
+              877,
+              1098
+            ],
+            "unmatched_key_vertical_lines": [
+              1097
+            ],
+            "moved_key_vertical_lines": [
+              {
+                "template_x": 1097,
+                "photo_x": 971,
+                "error_px": 126
+              }
+            ]
+          }
+        },
+        {
+          "reference_page": 4,
+          "layout_id": "layout_7694ced9d09e",
+          "score": 0.4108412500726379,
+          "status": "failed",
+          "reason": "关键列分界有长线对应，但位置明显变化",
+          "quality": {
+            "line_overlap": 0.41987623762376236,
+            "template_line_coverage": 0.41987623762376236,
+            "photo_line_coverage": 0.45553826761728444,
+            "vertical_match_ratio": 0.4,
+            "horizontal_match_ratio": 0.3333333333333333,
+            "matched_vertical_count": 8,
+            "template_vertical_count": 20,
+            "matched_horizontal_count": 3,
+            "template_horizontal_count": 9,
+            "median_line_error_px": 4.0,
+            "p90_line_error_px": 8.5,
+            "frame_max_error_px": 8.9442720413208,
+            "unmatched_vertical_lines": [
+              569,
+              646,
+              732,
+              883,
+              1026,
+              1102,
+              1179,
+              1253,
+              1381
+            ],
+            "unmatched_key_vertical_lines": [
+              306,
+              570,
+              647,
+              731,
+              1027,
+              1102,
+              1180,
+              1252,
+              1380
+            ],
+            "moved_key_vertical_lines": [
+              {
+                "template_x": 306,
+                "photo_x": 159,
+                "error_px": 147
+              },
+              {
+                "template_x": 570,
+                "photo_x": 511,
+                "error_px": 59
+              },
+              {
+                "template_x": 647,
+                "photo_x": 681,
+                "error_px": 34
+              }
+            ]
+          }
+        }
+      ],
+      "candidates_without_transform": [],
+      "diagnostic_image": "images/diagnostic_01.png"
     },
     {
       "side": "right",
@@ -30,7 +247,212 @@
         2048
       ],
       "status": "failed",
-      "reason": "PDF 第 1 页：表格结构不一致（重合度 0.529，未对齐竖线 x=[826]）; PDF 第 3 页：表格结构不一致（重合度 0.759，未对齐竖线 x=[155, 454]）; PDF 第 4 页：表格结构不一致（重合度 0.837，未对齐竖线 x=[1380]）; PDF 第 5 页：表格结构不一致（重合度 0.743，未对齐竖线 x=[155, 454]）; PDF 第 7 页：表格结构不一致（重合度 0.748，未对齐竖线 x=[155, 454]）"
+      "reason": "关键列分界有长线对应，但位置明显变化",
+      "quality": {
+        "line_overlap": 0.8370049504950495,
+        "template_line_coverage": 0.8370049504950495,
+        "photo_line_coverage": 0.6530683532638182,
+        "vertical_match_ratio": 0.7,
+        "horizontal_match_ratio": 0.5555555555555556,
+        "matched_vertical_count": 14,
+        "template_vertical_count": 20,
+        "matched_horizontal_count": 5,
+        "template_horizontal_count": 9,
+        "median_line_error_px": 3.5,
+        "p90_line_error_px": 9.199999999999998,
+        "frame_max_error_px": 7.071067810058594,
+        "unmatched_vertical_lines": [
+          305,
+          646,
+          732,
+          883,
+          1381
+        ],
+        "unmatched_key_vertical_lines": [
+          1380
+        ],
+        "moved_key_vertical_lines": [
+          {
+            "template_x": 1380,
+            "photo_x": 1327,
+            "error_px": 53
+          }
+        ]
+      },
+      "best_candidate_page": 4,
+      "layout_id": "layout_7694ced9d09e",
+      "candidate_pdf_pages": [
+        4,
+        6,
+        8
+      ],
+      "candidate_score_gap": null,
+      "top_score_gap": 0.10294964903934456,
+      "actual_pdf_page": null,
+      "candidates": [
+        {
+          "reference_page": 4,
+          "layout_id": "layout_7694ced9d09e",
+          "score": 0.7145521543225551,
+          "status": "failed",
+          "reason": "关键列分界有长线对应，但位置明显变化",
+          "quality": {
+            "line_overlap": 0.8370049504950495,
+            "template_line_coverage": 0.8370049504950495,
+            "photo_line_coverage": 0.6530683532638182,
+            "vertical_match_ratio": 0.7,
+            "horizontal_match_ratio": 0.5555555555555556,
+            "matched_vertical_count": 14,
+            "template_vertical_count": 20,
+            "matched_horizontal_count": 5,
+            "template_horizontal_count": 9,
+            "median_line_error_px": 3.5,
+            "p90_line_error_px": 9.199999999999998,
+            "frame_max_error_px": 7.071067810058594,
+            "unmatched_vertical_lines": [
+              305,
+              646,
+              732,
+              883,
+              1381
+            ],
+            "unmatched_key_vertical_lines": [
+              1380
+            ],
+            "moved_key_vertical_lines": [
+              {
+                "template_x": 1380,
+                "photo_x": 1327,
+                "error_px": 53
+              }
+            ]
+          }
+        },
+        {
+          "reference_page": 5,
+          "layout_id": "layout_3f6d38b773f3",
+          "score": 0.6116025052832106,
+          "status": "failed",
+          "reason": "关键列分界有长线对应，但位置明显变化",
+          "quality": {
+            "line_overlap": 0.7427538158804446,
+            "template_line_coverage": 0.7427538158804446,
+            "photo_line_coverage": 0.4827451550906961,
+            "vertical_match_ratio": 0.6666666666666666,
+            "horizontal_match_ratio": 0.42857142857142855,
+            "matched_vertical_count": 10,
+            "template_vertical_count": 15,
+            "matched_horizontal_count": 3,
+            "template_horizontal_count": 7,
+            "median_line_error_px": 2.5,
+            "p90_line_error_px": 12.8,
+            "frame_max_error_px": 7.071067810058594,
+            "unmatched_vertical_lines": [
+              124,
+              133,
+              154,
+              453,
+              1112
+            ],
+            "unmatched_key_vertical_lines": [
+              155,
+              454
+            ],
+            "moved_key_vertical_lines": [
+              {
+                "template_x": 155,
+                "photo_x": 301,
+                "error_px": 146
+              }
+            ]
+          }
+        },
+        {
+          "reference_page": 3,
+          "layout_id": "layout_374411e49f88",
+          "score": 0.6020634518187995,
+          "status": "failed",
+          "reason": "关键列分界有长线对应，但位置明显变化",
+          "quality": {
+            "line_overlap": 0.7587420994778785,
+            "template_line_coverage": 0.7587420994778785,
+            "photo_line_coverage": 0.488872010863311,
+            "vertical_match_ratio": 0.6,
+            "horizontal_match_ratio": 0.42857142857142855,
+            "matched_vertical_count": 9,
+            "template_vertical_count": 15,
+            "matched_horizontal_count": 3,
+            "template_horizontal_count": 7,
+            "median_line_error_px": 3.0,
+            "p90_line_error_px": 10.500000000000002,
+            "frame_max_error_px": 7.071067810058594,
+            "unmatched_vertical_lines": [
+              122,
+              132,
+              154,
+              380,
+              453,
+              606
+            ],
+            "unmatched_key_vertical_lines": [
+              155,
+              454
+            ],
+            "moved_key_vertical_lines": [
+              {
+                "template_x": 155,
+                "photo_x": 301,
+                "error_px": 146
+              }
+            ]
+          }
+        },
+        {
+          "reference_page": 7,
+          "layout_id": "layout_4ee4f0735e84",
+          "score": 0.5377682529007857,
+          "status": "failed",
+          "reason": "关键列分界有长线对应，但位置明显变化",
+          "quality": {
+            "line_overlap": 0.7476839893928436,
+            "template_line_coverage": 0.7476839893928436,
+            "photo_line_coverage": 0.47931542645316155,
+            "vertical_match_ratio": 0.4,
+            "horizontal_match_ratio": 0.375,
+            "matched_vertical_count": 6,
+            "template_vertical_count": 15,
+            "matched_horizontal_count": 3,
+            "template_horizontal_count": 8,
+            "median_line_error_px": 2.0,
+            "p90_line_error_px": 11.8,
+            "frame_max_error_px": 7.071067810058594,
+            "unmatched_vertical_lines": [
+              97,
+              124,
+              131,
+              154,
+              380,
+              455,
+              608,
+              683,
+              1554
+            ],
+            "unmatched_key_vertical_lines": [
+              155,
+              454
+            ],
+            "moved_key_vertical_lines": [
+              {
+                "template_x": 155,
+                "photo_x": 301,
+                "error_px": 146
+              }
+            ]
+          }
+        }
+      ],
+      "candidates_without_transform": [],
+      "diagnostic_image": "images/diagnostic_02.png"
     }
   ]
 }

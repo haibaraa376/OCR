@@ -1,11 +1,12 @@
 {
   "template_id": "log1",
-  "version": 1,
+  "version": 2,
   "source_pdf": "source.pdf",
   "source_sha256": "57b2987efabfbfcf6aefbe8c8bcd86ecc32cebe291477edfe7a095e370a1e1e3",
   "dpi": 200,
   "coordinate_system": "rendered_pixels_200dpi",
   "pdf_coordinate_system": "unrotated_pdf_points_top_left",
+  "generated_fields_sha256": "c4a007ada36db4ab368ad4944f1fa40d23ed037a81c33a7388034e6c916c9812",
   "pages": [
     {
       "pdf_page": 1,
@@ -680,9 +681,14 @@
           "review_status": "review_required"
         }
       ],
-      "reference_page": 1,
       "image": "rendered/page_01.png",
-      "field_preview": "rendered/page_01_fields.png"
+      "field_preview": "rendered/page_01_fields.png",
+      "layout_id": "layout_17a244e089d7",
+      "page_role": "instruction",
+      "fillable": false,
+      "review_required": false,
+      "classification_basis": "说明文字且可靠填写区较少",
+      "reference_page": 1
     },
     {
       "pdf_page": 2,
@@ -1133,9 +1139,14 @@
       "printed_rectangles": [],
       "tables": [],
       "fields": [],
-      "reference_page": 2,
       "image": "rendered/page_02.png",
-      "field_preview": "rendered/page_02_fields.png"
+      "field_preview": "rendered/page_02_fields.png",
+      "layout_id": "layout_4d9f0b835104",
+      "page_role": "cover",
+      "fillable": false,
+      "review_required": false,
+      "classification_basis": "日志标题与封面信息",
+      "reference_page": 2
     },
     {
       "pdf_page": 3,
@@ -3130,9 +3141,14 @@
           "review_status": "auto_detected"
         }
       ],
-      "reference_page": 3,
       "image": "rendered/page_03.png",
-      "field_preview": "rendered/page_03_fields.png"
+      "field_preview": "rendered/page_03_fields.png",
+      "layout_id": "layout_374411e49f88",
+      "page_role": "fillable",
+      "fillable": true,
+      "review_required": false,
+      "classification_basis": "存在表头和大面积空白填写区",
+      "reference_page": 3
     },
     {
       "pdf_page": 4,
@@ -5750,9 +5766,14 @@
           "review_status": "auto_detected"
         }
       ],
-      "reference_page": 4,
       "image": "rendered/page_04.png",
-      "field_preview": "rendered/page_04_fields.png"
+      "field_preview": "rendered/page_04_fields.png",
+      "layout_id": "layout_7694ced9d09e",
+      "page_role": "fillable",
+      "fillable": true,
+      "review_required": false,
+      "classification_basis": "存在表头和大面积空白填写区",
+      "reference_page": 4
     },
     {
       "pdf_page": 5,
@@ -7747,9 +7768,14 @@
           "review_status": "auto_detected"
         }
       ],
-      "reference_page": 5,
       "image": "rendered/page_05.png",
-      "field_preview": "rendered/page_05_fields.png"
+      "field_preview": "rendered/page_05_fields.png",
+      "layout_id": "layout_3f6d38b773f3",
+      "page_role": "fillable",
+      "fillable": true,
+      "review_required": false,
+      "classification_basis": "存在表头和大面积空白填写区",
+      "reference_page": 5
     },
     {
       "pdf_page": 6,
@@ -10087,7 +10113,7 @@
       ],
       "fields": [
         {
-          "id": "p04.t1.f01",
+          "id": "p06.t1.f01",
           "name": "柱状剖面1:50或1:100",
           "bbox": [
             99,
@@ -10107,7 +10133,7 @@
           "review_status": "auto_detected"
         },
         {
-          "id": "p04.t1.f02",
+          "id": "p06.t1.f02",
           "name": "层深和层厚(m)",
           "bbox": [
             307,
@@ -10127,7 +10153,7 @@
           "review_status": "auto_detected"
         },
         {
-          "id": "p04.t1.f03",
+          "id": "p06.t1.f03",
           "name": "钻进情况（卡钻、漏水、涌升等）",
           "bbox": [
             382,
@@ -10147,7 +10173,7 @@
           "review_status": "auto_detected"
         },
         {
-          "id": "p04.t1.f04",
+          "id": "p06.t1.f04",
           "name": "套管加固 / 直径mm",
           "bbox": [
             572,
@@ -10167,7 +10193,7 @@
           "review_status": "auto_detected"
         },
         {
-          "id": "p04.t1.f05",
+          "id": "p06.t1.f05",
           "name": "套管加固 / 累计深度(m)",
           "bbox": [
             649,
@@ -10187,7 +10213,7 @@
           "review_status": "auto_detected"
         },
         {
-          "id": "p04.t1.f06",
+          "id": "p06.t1.f06",
           "name": "标贯试验 / 贯入击数(次)",
           "bbox": [
             733,
@@ -10207,7 +10233,7 @@
           "review_status": "auto_detected"
         },
         {
-          "id": "p04.t1.f07",
+          "id": "p06.t1.f07",
           "name": "标贯试验 / 钻杆长度(m)",
           "bbox": [
             813,
@@ -10227,7 +10253,7 @@
           "review_status": "auto_detected"
         },
         {
-          "id": "p04.t1.f08",
+          "id": "p06.t1.f08",
           "name": "标贯试验 / 校正击数(次)",
           "bbox": [
             886,
@@ -10247,7 +10273,7 @@
           "review_status": "auto_detected"
         },
         {
-          "id": "p04.t1.f09",
+          "id": "p06.t1.f09",
           "name": "含水量 / 初见水位(m)",
           "bbox": [
             955,
@@ -10267,7 +10293,7 @@
           "review_status": "auto_detected"
         },
         {
-          "id": "p04.t1.f10",
+          "id": "p06.t1.f10",
           "name": "含水量 / 稳定水位(m)",
           "bbox": [
             1028,
@@ -10287,7 +10313,7 @@
           "review_status": "auto_detected"
         },
         {
-          "id": "p04.t1.f11",
+          "id": "p06.t1.f11",
           "name": "含水量 / 稳定时间(h)",
           "bbox": [
             1105,
@@ -10307,7 +10333,7 @@
           "review_status": "auto_detected"
         },
         {
-          "id": "p04.t1.f12",
+          "id": "p06.t1.f12",
           "name": "送试验件 / 水样号数",
           "bbox": [
             1182,
@@ -10327,7 +10353,7 @@
           "review_status": "auto_detected"
         },
         {
-          "id": "p04.t1.f13",
+          "id": "p06.t1.f13",
           "name": "送试验件 / 岩土号数",
           "bbox": [
             1253,
@@ -10347,7 +10373,7 @@
           "review_status": "auto_detected"
         },
         {
-          "id": "p04.t1.f14",
+          "id": "p06.t1.f14",
           "name": "注",
           "bbox": [
             1382,
@@ -10367,9 +10393,14 @@
           "review_status": "auto_detected"
         }
       ],
-      "reference_page": 4,
-      "image": "rendered/page_04.png",
-      "field_preview": "rendered/page_04_fields.png"
+      "image": "rendered/page_06.png",
+      "field_preview": "rendered/page_06_fields.png",
+      "layout_id": "layout_7694ced9d09e",
+      "page_role": "fillable",
+      "fillable": true,
+      "review_required": false,
+      "classification_basis": "存在表头和大面积空白填写区",
+      "reference_page": 4
     },
     {
       "pdf_page": 7,
@@ -12364,9 +12395,14 @@
           "review_status": "auto_detected"
         }
       ],
-      "reference_page": 7,
       "image": "rendered/page_07.png",
-      "field_preview": "rendered/page_07_fields.png"
+      "field_preview": "rendered/page_07_fields.png",
+      "layout_id": "layout_4ee4f0735e84",
+      "page_role": "fillable",
+      "fillable": true,
+      "review_required": false,
+      "classification_basis": "存在表头和大面积空白填写区",
+      "reference_page": 7
     },
     {
       "pdf_page": 8,
@@ -14704,7 +14740,7 @@
       ],
       "fields": [
         {
-          "id": "p04.t1.f01",
+          "id": "p08.t1.f01",
           "name": "柱状剖面1:50或1:100",
           "bbox": [
             99,
@@ -14724,7 +14760,7 @@
           "review_status": "auto_detected"
         },
         {
-          "id": "p04.t1.f02",
+          "id": "p08.t1.f02",
           "name": "层深和层厚(m)",
           "bbox": [
             307,
@@ -14744,7 +14780,7 @@
           "review_status": "auto_detected"
         },
         {
-          "id": "p04.t1.f03",
+          "id": "p08.t1.f03",
           "name": "钻进情况（卡钻、漏水、涌升等）",
           "bbox": [
             382,
@@ -14764,7 +14800,7 @@
           "review_status": "auto_detected"
         },
         {
-          "id": "p04.t1.f04",
+          "id": "p08.t1.f04",
           "name": "套管加固 / 直径mm",
           "bbox": [
             572,
@@ -14784,7 +14820,7 @@
           "review_status": "auto_detected"
         },
         {
-          "id": "p04.t1.f05",
+          "id": "p08.t1.f05",
           "name": "套管加固 / 累计深度(m)",
           "bbox": [
             649,
@@ -14804,7 +14840,7 @@
           "review_status": "auto_detected"
         },
         {
-          "id": "p04.t1.f06",
+          "id": "p08.t1.f06",
           "name": "标贯试验 / 贯入击数(次)",
           "bbox": [
             733,
@@ -14824,7 +14860,7 @@
           "review_status": "auto_detected"
         },
         {
-          "id": "p04.t1.f07",
+          "id": "p08.t1.f07",
           "name": "标贯试验 / 钻杆长度(m)",
           "bbox": [
             813,
@@ -14844,7 +14880,7 @@
           "review_status": "auto_detected"
         },
         {
-          "id": "p04.t1.f08",
+          "id": "p08.t1.f08",
           "name": "标贯试验 / 校正击数(次)",
           "bbox": [
             886,
@@ -14864,7 +14900,7 @@
           "review_status": "auto_detected"
         },
         {
-          "id": "p04.t1.f09",
+          "id": "p08.t1.f09",
           "name": "含水量 / 初见水位(m)",
           "bbox": [
             955,
@@ -14884,7 +14920,7 @@
           "review_status": "auto_detected"
         },
         {
-          "id": "p04.t1.f10",
+          "id": "p08.t1.f10",
           "name": "含水量 / 稳定水位(m)",
           "bbox": [
             1028,
@@ -14904,7 +14940,7 @@
           "review_status": "auto_detected"
         },
         {
-          "id": "p04.t1.f11",
+          "id": "p08.t1.f11",
           "name": "含水量 / 稳定时间(h)",
           "bbox": [
             1105,
@@ -14924,7 +14960,7 @@
           "review_status": "auto_detected"
         },
         {
-          "id": "p04.t1.f12",
+          "id": "p08.t1.f12",
           "name": "送试验件 / 水样号数",
           "bbox": [
             1182,
@@ -14944,7 +14980,7 @@
           "review_status": "auto_detected"
         },
         {
-          "id": "p04.t1.f13",
+          "id": "p08.t1.f13",
           "name": "送试验件 / 岩土号数",
           "bbox": [
             1253,
@@ -14964,7 +15000,7 @@
           "review_status": "auto_detected"
         },
         {
-          "id": "p04.t1.f14",
+          "id": "p08.t1.f14",
           "name": "注",
           "bbox": [
             1382,
@@ -14984,10 +15020,14 @@
           "review_status": "auto_detected"
         }
       ],
-      "reference_page": 4,
-      "image": "rendered/page_04.png",
-      "field_preview": "rendered/page_04_fields.png"
+      "image": "rendered/page_08.png",
+      "field_preview": "rendered/page_08_fields.png",
+      "layout_id": "layout_7694ced9d09e",
+      "page_role": "fillable",
+      "fillable": true,
+      "review_required": false,
+      "classification_basis": "存在表头和大面积空白填写区",
+      "reference_page": 4
     }
-  ],
-  "generated_fields_sha256": "b33e483d00a85e75975d4fdb733cf510031df5945b45d91e185e3929064db354"
+  ]
 }

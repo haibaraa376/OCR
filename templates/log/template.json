@@ -406,7 +406,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "layout_id": "layout_17a244e089d7",
+      "page_role": "instruction",
+      "fillable": false,
+      "review_required": false,
+      "classification_basis": "说明文字且可靠填写区较少"
     },
     {
       "pdf_page": 2,
@@ -857,7 +862,12 @@
         0,
         0
       ],
-      "tables": []
+      "tables": [],
+      "layout_id": "layout_4d9f0b835104",
+      "page_role": "cover",
+      "fillable": false,
+      "review_required": false,
+      "classification_basis": "日志标题与封面信息"
     },
     {
       "pdf_page": 3,
@@ -1861,7 +1871,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "layout_id": "layout_c7d23a14441c",
+      "page_role": "fillable",
+      "fillable": true,
+      "review_required": false,
+      "classification_basis": "存在表头和大面积空白填写区"
     },
     {
       "pdf_page": 4,
@@ -3278,7 +3293,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "layout_id": "layout_539500bc2564",
+      "page_role": "fillable",
+      "fillable": true,
+      "review_required": false,
+      "classification_basis": "存在表头和大面积空白填写区"
     },
     {
       "pdf_page": 5,
@@ -4282,7 +4302,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "layout_id": "layout_c7d23a14441c",
+      "page_role": "fillable",
+      "fillable": true,
+      "review_required": false,
+      "classification_basis": "存在表头和大面积空白填写区"
     },
     {
       "pdf_page": 6,
@@ -5699,7 +5724,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "layout_id": "layout_539500bc2564",
+      "page_role": "fillable",
+      "fillable": true,
+      "review_required": false,
+      "classification_basis": "存在表头和大面积空白填写区"
     },
     {
       "pdf_page": 7,
@@ -6703,7 +6733,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "layout_id": "layout_c7d23a14441c",
+      "page_role": "fillable",
+      "fillable": true,
+      "review_required": false,
+      "classification_basis": "存在表头和大面积空白填写区"
     },
     {
       "pdf_page": 8,
@@ -8120,11 +8155,16 @@
             ]
           ]
         }
-      ]
+      ],
+      "layout_id": "layout_539500bc2564",
+      "page_role": "fillable",
+      "fillable": true,
+      "review_required": false,
+      "classification_basis": "存在表头和大面积空白填写区"
     }
   ],
   "template_id": "log",
-  "version": 1,
+  "version": 2,
   "locked": true,
   "dpi": 200,
   "source_sha256": "1fd2c14c201628c37761631190e2daca9ee927785460ae51a164fd59258d0800",
