@@ -5,19 +5,44 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from paddleocr import PaddleOCR
+from image_io import read_image, write_image
+
+
+def recognize_source_header(ocr, aligned, ref, field):
+    """在实际扫描页中核对图形列表头；模板仅提供搜索范围。"""
+    from align import _table_corners
+    from direct_recognize import _ocr_items, text_rows
+    from table_excel import _horizontal_header
+
+    x0, y0, x1, _ = field["bbox"]
+    corners = _table_corners(ref)
+    top = int(min(corners[:, 1])) if corners is not None else max(0, y0-350)
+    crop = aligned[max(0, top):y0, x0:x1]
+    if not crop.size:
+        return ""
+    crop = _horizontal_header(crop)
+    crop = cv2.resize(crop, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
+    items = _ocr_items(ocr.predict(crop))
+    return "".join(text for row in text_rows(items) for text in row)
 
 FONT_PATH = Path(environ.get("WINDIR", "C:/Windows")) / "Fonts" / "msyh.ttc"
 
 
 def recognize(alignment, template, template_dir, output_dir):
     ocr = None
-    result = {"template_id": template["template_id"], "source_image": alignment["source_image"],
+    result = {"template_id": template.get("template_id", "log"),
               "coordinate_system": "rendered_pixels_200dpi",
               "model": "PP-OCRv6_medium_det+PP-OCRv6_medium_rec", "pages": []}
+    for key in ("source_image", "source_pdf"):
+        if key in alignment:
+            result[key] = alignment[key]
     images_dir = Path(output_dir) / "images"
     images_dir.mkdir(parents=True, exist_ok=True)
     for index, page in enumerate(alignment["pages"], 1):
         record = {"side": page["side"], "alignment_status": page["status"], "fields": [], "unassigned": []}
+        if "source_page" in page:
+            record["source_page"] = page["source_page"]
+        print(f"正在识别第 {index}/{len(alignment['pages'])} 个日志页面", flush=True)
         result["pages"].append(record)
         if page["status"] != "success":
             record["ocr_status"] = "skipped"
@@ -36,8 +61,8 @@ def recognize(alignment, template, template_dir, output_dir):
                             use_doc_orientation_classify=False, use_doc_unwarping=False,
                             use_textline_orientation=False)
         record["ocr_status"] = "processed"
-        aligned = cv2.imread(str(Path(output_dir) / page["aligned_image"]))
-        ref = cv2.imread(str(Path(template_dir) / page["template_image"]))
+        aligned = read_image(Path(output_dir) / page["aligned_image"])
+        ref = read_image(Path(template_dir) / page["template_image"])
         preview = aligned.copy()
         filled = Image.fromarray(cv2.cvtColor(ref, cv2.COLOR_BGR2RGB)).convert("RGBA")
         entries = {f["id"]: {"field_id": f["id"], "name": f["name"], "type": f["type"],
@@ -45,6 +70,13 @@ def recognize(alignment, template, template_dir, output_dir):
         record["fields"] = list(entries.values())
         candidates = []
         for field in fields:
+            if field["id"].endswith(".section") or "柱状剖面" in field["name"]:
+                try:
+                    entries[field["id"]]["source_header"] = recognize_source_header(ocr, aligned, ref, field)
+                except Exception as error:
+                    # 未核实或识别失败时保留正文 OCR，不能用模板字段名代替证据。
+                    entries[field["id"]]["source_header"] = ""
+                    entries[field["id"]]["source_header_error"] = str(error)
             x0, y0, x1, y1 = field["bbox"]
             pad = 9 if field["type"] == "number" else 6
             cx0, cy0 = max(0, x0-pad), max(0, y0-3)
@@ -122,6 +154,6 @@ def recognize(alignment, template, template_dir, output_dir):
             font = ImageFont.truetype(str(FONT_PATH), min(18, max(9, d-b)))
             ImageDraw.Draw(filled).text((a, b), item["text_raw"], font=font, fill=(220, 90, 0, 255))
             cv2.rectangle(preview, (a, b), (c, d), (0, 120, 255), 2)
-        cv2.imwrite(str(images_dir / f"ocr_boxes_{index:02d}.png"), preview)
-        cv2.imwrite(str(images_dir / f"filled_{index:02d}.png"), cv2.cvtColor(np.asarray(filled.convert("RGB")), cv2.COLOR_RGB2BGR))
+        write_image(images_dir / f"ocr_boxes_{index:02d}.png", preview)
+        write_image(images_dir / f"filled_{index:02d}.png", cv2.cvtColor(np.asarray(filled.convert("RGB")), cv2.COLOR_RGB2BGR))
     return result

@@ -1,0 +1,12 @@
+# PaddlePaddle GPU 3.3.0：使用官方 CUDA 13.0 安装源。
+--extra-index-url https://www.paddlepaddle.org.cn/packages/stable/cu126/
+paddlepaddle-gpu==3.3.0
+paddleocr>=3.3.0,<3.4.0
+
+# 图像配准、PDF 模板解析及 Word、Excel 导出
+opencv-python>=4.8,<5
+numpy>=1.26,<3
+PyMuPDF>=1.24,<2
+Pillow>=10,<13
+python-docx>=1.1,<2
+openpyxl>=3.1,<4

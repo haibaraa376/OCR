@@ -3,6 +3,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+from image_io import read_image, write_image
 
 
 def split_pages(photo):
@@ -295,16 +296,18 @@ def _print_signature(page):
             tuple((f["name"], f["type"], tuple(f["bbox"])) for f in page["fields"]))
 
 
-def run_alignment(photo_path, template_data, template_dir, output_dir):
-    photo = cv2.imread(str(photo_path))
+def run_alignment(photo_path, template_data, template_dir, output_dir, persist=True):
+    photo = read_image(photo_path)
     if photo is None:
         raise ValueError(f"无法读取照片：{photo_path}")
     output_dir = Path(output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
+    if persist:
+        output_dir.mkdir(parents=True, exist_ok=True)
     images_dir = output_dir / "images"
-    images_dir.mkdir(exist_ok=True)
+    if persist:
+        images_dir.mkdir(exist_ok=True)
     crops, seam = split_pages(photo)
-    legacy = template_data["template_id"] == "log"
+    legacy = template_data.get("template_id", "log") == "log"
     groups = {}
     if legacy:
         refs = [p for p in template_data["pages"] if p.get("reference_page") == p["pdf_page"]
@@ -326,7 +329,7 @@ def run_alignment(photo_path, template_data, template_dir, output_dir):
         diagnostics = []
         n = len(results) + 1
         for page in refs:
-            ref = cv2.imread(str(Path(template_dir) / page["image"]))
+            ref = read_image(Path(template_dir) / page["image"])
             result, error = align_one(crop, box, ref, legacy)
             if not result:
                 failures.append(f"PDF 第 {page['pdf_page']} 页：{error}")
@@ -363,18 +366,21 @@ def run_alignment(photo_path, template_data, template_dir, output_dir):
                           candidates_without_transform=failures)
             if status == "success":
                 candidates = [best]
-            else:
+            elif persist:
                 overlay = cv2.addWeighted(result["aligned"], .5, ref, .5, 0)
                 for line in result["quality"]["moved_key_vertical_lines"]:
                     for x, color in ((line["template_x"], (0, 128, 255)), (line["photo_x"], (255, 130, 0))):
                         cv2.line(overlay, (x, 0), (x, overlay.shape[0]-1), color, 2)
                 record["diagnostic_image"] = f"images/diagnostic_{n:02d}.png"
-                cv2.imwrite(str(output_dir / record["diagnostic_image"]), overlay)
+                write_image(output_dir / record["diagnostic_image"], overlay)
         if candidates:
             _, page, result, ref = max(candidates, key=lambda c: c[0])
-            cv2.imwrite(str(images_dir / f"page_{n:02d}.png"), result["aligned"])
-            overlay = cv2.addWeighted(result["aligned"], .5, ref, .5, 0)
-            cv2.imwrite(str(images_dir / f"overlay_{n:02d}.png"), overlay)
+            if persist:
+                write_image(images_dir / f"page_{n:02d}.png", result["aligned"])
+                overlay = cv2.addWeighted(result["aligned"], .5, ref, .5, 0)
+                write_image(images_dir / f"overlay_{n:02d}.png", overlay)
+            else:
+                record["_aligned_pixels"] = result["aligned"]
             record.update({"status": "success", "template_type": page["type"],
                            "template_page": page["pdf_page"], "template_image": page["image"],
                            "matrix_original_to_template": result["matrix"],
@@ -388,8 +394,20 @@ def run_alignment(photo_path, template_data, template_dir, output_dir):
             record["reason"] = "; ".join(failures) or "没有合适的表格参考页"
         results.append(record)
     layout = ("single" if seam is None else "spread") if all(p["status"] == "success" for p in results) else "uncertain"
-    return {"template_id": template_data["template_id"], "input_layout": layout,
+    return {"template_id": template_data.get("template_id", "log"), "input_layout": layout,
             "input_layout_candidate": input_layout,
             "source_image": str(Path(photo_path).resolve()), "source_size": [photo.shape[1], photo.shape[0]],
             "seam_x_original": seam, "coordinate_system": "original_photo_to_rendered_template_pixels_200dpi",
             "pages": results}
+
+
+def save_alignment(alignment, template_dir, output_dir):
+    """模式判定后再保存探测时生成的图像，避免在错误分类下创建输出。"""
+    output_dir = Path(output_dir)
+    (output_dir / "images").mkdir(parents=True, exist_ok=True)
+    for page in alignment["pages"]:
+        image = page.pop("_aligned_pixels", None)
+        if image is not None:
+            ref = read_image(Path(template_dir) / page["template_image"])
+            write_image(output_dir / page["aligned_image"], image)
+            write_image(output_dir / page["overlay_image"], cv2.addWeighted(image, .5, ref, .5, 0))
