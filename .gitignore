@@ -30,4 +30,9 @@ weights/
 ~$*.docx
 output/tmp/
 output/cache/
+output/cc_ocr_v2/
+output/drilling_eval/
+outputs/01a2a7fb-085a-7981-b6a8-acac23bcea2b/
+drilling_sources_*.json
+input/
 input/private/
